@@ -5,6 +5,7 @@
   var S={size:0,hc:false,sp:false,rm:false,big:false,read:false,voice:false,dbl:false};
   try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)if(k in S)S[k]=saved[k];}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  try{if(sessionStorage.getItem('dauan_voice_num')==='1'&&S.voice)setTimeout(function(){if(!document.getElementById('dauAnWelcomeGate'))showNum(true)},1000)}catch(e){}
   var css=document.createElement('style');
   css.textContent=
    '.dauan-hc body,.dauan-hc main,.dauan-hc section,.dauan-hc header,.dauan-hc footer,.dauan-hc div{background-color:#000!important;color:#fff!important}'+
@@ -231,7 +232,7 @@
     var k,all=[];
     for(k in DICT)[k].concat(DICT[k].split('|')).forEach(function(w){all.push([w,k])});
     var hit=all.filter(function(p){return p[0]===t})[0];
-    if(!hit&&t.length>=7)hit=all.filter(function(p){return p[0].length>=7&&dist(plain(p[0]),plain(t))<=1})[0];
+    if(!hit&&t.length>=7)hit=all.filter(function(p){return p[0].length>=7&&dist(plain(p[0]),plain(t))<=(p[0].length>=11?2:1)})[0];
     return hit?hit[1]:t;
   }
   function more(t){
@@ -370,11 +371,11 @@
   var NUM={list:null,on:false,fixed:false,layer:null,t:0};
   function showNum(on,els){
     var L=NUM.layer;
-    if(!on){NUM.on=false;NUM.fixed=false;if(L)L.style.display='none';return}
+    if(!on){NUM.on=false;NUM.fixed=false;try{sessionStorage.removeItem('dauan_voice_num')}catch(e){}if(L)L.style.display='none';return}
     if(!L){L=NUM.layer=document.createElement('div');L.id='dauanNumLayer';L.setAttribute('aria-hidden','true');L.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2147483000'}
     (document.querySelector('dialog[open]')||document.body).appendChild(L);
     if(els){NUM.fixed=true;NUM.list=els}else{NUM.fixed=false;NUM.list=targets(true,true).slice(0,60)}
-    NUM.t=Date.now();NUM.on=true;L.innerHTML='';L.style.display='block';
+    NUM.t=Date.now();NUM.on=true;try{sessionStorage.setItem('dauan_voice_num','1')}catch(e){}L.innerHTML='';L.style.display='block';
     NUM.list.forEach(function(e,i){
       var r=e.getBoundingClientRect(),b=document.createElement('span');
       b.textContent=i+1;
@@ -415,7 +416,7 @@
     fire(el);
     if(tag==='INPUT'&&(type==='checkbox'||type==='radio'))reply((el.checked?'Đã chọn ':'Đã bỏ chọn ')+short(el));
     else reply('Đã chọn '+short(el));
-    if(NUM.on)setTimeout(function(){if(NUM.fixed)showNum(false);else showNum(true)},500);
+    if(S.voice)setTimeout(function(){showNum(true)},500);
   }
   function ambiguous(items){
     var els=items.slice(0,9).map(function(x){return x.e});
@@ -584,7 +585,7 @@
   }
 
   /* ----- Điều hướng, đọc, đánh số ----- */
-  var HELP='Bạn có thể nói: hiện số, rồi nói số để chọn. Chọn và tên nút hoặc liên kết, ví dụ chọn bản đồ. Đọc các nút. Lên, xuống, sang trái, sang phải. Tìm và từ khóa. Nhập và nội dung, hoặc bắt đầu nhập để đọc chính tả, nói xong để kết thúc. Tích hoặc bỏ tích tên ô. Ảnh tiếp, ảnh trước. Đọc trang. Đổi đối tượng. Đóng. Dừng.';
+  var HELP='Chỉ cần nhớ năm lệnh. Một: nói số trên màn hình để chọn, ví dụ hai mươi ba. Hai: lên, xuống để cuộn. Ba: đọc trang để nghe nội dung. Bốn: đóng hoặc quay lại. Năm: dừng để ngừng đọc. Muốn tìm kiếm, nói tìm và từ khóa.';
   function stripV(s){
     s=clean(s).toLowerCase().replace(/[.,!?]/g,'').replace(/^((làm ơn|hãy|giúp tôi|cho tôi|tôi muốn|bạn ơi)\s+)+/,'');
     s=s.replace(/^(chọn vào|bấm vào|nhấn vào|nhấp vào|chọn|bấm|nhấn|nhấp|click|vào|xem|đi tới|tới|chuyển đến|chuyển tới|mở)\s+/,'');
@@ -688,15 +689,31 @@
     rec.onresult=function(ev){
       var res=ev.results[ev.results.length-1];
       var alts=Array.prototype.map.call(res,function(x){return x.transcript}).filter(Boolean);
+      /* Ưu tiên cách nghe nào khớp lệnh chuẩn (giảm nghe sai) */
+      for(var q=0;q<alts.length;q++){var nn=normalize(alts[q]);if(DICT.hasOwnProperty(nn)||PAGES.hasOwnProperty(nn)){alts.unshift(alts.splice(q,1)[0]);break}}
       var _t=alts[0]||'';
+      /* Khi máy đang đọc: bỏ qua tiếng vọng, chỉ nhận lệnh dừng */
+      var busy=(window.speechSynthesis&&speechSynthesis.speaking)||Date.now()<((window.dauanAcc&&window.dauanAcc.quietUntil)||0);
+      if(busy&&!/^(dừng|dừng lại|im lặng|im đi|thôi|ngừng)$/.test(clean(_t).toLowerCase().replace(/[.,!?]/g,'')))return;
       if(window.dauanAcc&&window.dauanAcc._audWrappedRun&&window.dauanAcc.run(_t,alts)===true)return;
       command(_t,alts);
     };
     rec.onerror=function(ev){if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){stopVoice();apply();refreshPanel();say('Chưa được cấp quyền dùng micro')}};
     rec.onend=function(){if(S.voice){try{rec.start()}catch(e){}}};
     try{rec.start()}catch(e){}
+    micPill(true);
+    setTimeout(function(){if(S.voice&&!document.getElementById('dauAnWelcomeGate'))showNum(true)},800);
   }
-  function stopVoice(){S.voice=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
+  function micPill(on){
+    var p=document.getElementById('dauanMic');
+    if(!on){if(p)p.remove();return}
+    if(p)return;
+    p=document.createElement('div');p.id='dauanMic';p.setAttribute('aria-hidden','true');
+    p.textContent='🎤 Đang nghe · nói số để chọn · “trợ giúp”';
+    p.style.cssText='position:fixed;left:14px;bottom:318px;max-width:80vw;padding:6px 12px;border-radius:999px;background:#7a1616;color:#fff;border:2px solid #ffd400;font:700 13px Arial,sans-serif;z-index:2147483641;pointer-events:none';
+    document.body.appendChild(p);
+  }
+  function stopVoice(){S.voice=false;micPill(false);showNum(false);if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
 
   function changeSize(d){S.size=Math.max(0,Math.min(SIZES.length-1,S.size+d));apply();refreshPanel()}
 
@@ -719,7 +736,7 @@
     '<label class="ck"><input type="checkbox" data-k="voice"> Điều khiển bằng giọng nói</label>'+
     '<h3 style="font-size:1.05rem;margin:14px 0 4px">Nghe nội dung</h3>'+
     '<div class="ac-row"><button type="button" id="acRead" aria-label="Đọc nội dung đang hiển thị">🔊 Đọc nội dung đang hiển thị</button><button type="button" id="acStop" aria-label="Dừng đọc">⏹ Dừng</button></div>'+
-    '<p style="font-size:.9rem;margin:10px 0 0">Giọng nói cần Chrome hoặc Edge. Nói: “hiện số” rồi nói số để chọn, “chọn + tên nút”, “đọc các nút”, “lên”, “xuống”, “sang trái”, “sang phải”, “vào trong”, “ra ngoài”, “cỡ gốc”, “đầu trang”, “cuối trang”, “quay lại”, “mở bản đồ”, “đóng”, “bật/tắt tương phản”, “đọc trang”, “dừng”, “tắt giọng nói”, “trợ giúp”, “mục tiếp”, “mục trước”, “đọc tiêu đề”, “đọc lại”, “đọc nhanh hơn/chậm hơn”, “đang ở đâu”, “cuộn tự động”, “cuộn nhanh/chậm”, “tìm + từ khóa”, “nhập + nội dung”, “bắt đầu nhập”, “xóa ô”, “tích/bỏ tích + tên ô”, “ảnh tiếp/trước”, “mấy giờ”, “hôm nay ngày mấy”, “tải lại”, “đặt lại”, “đổi đối tượng”.</p>'+
+    '<p style="font-size:.9rem;margin:10px 0 0">Giọng nói cần Chrome hoặc Edge. Khi bật, mỗi nút có một con số màu vàng. <b>Chỉ cần nhớ 5 lệnh:</b> nói <b>số</b> để chọn · <b>lên / xuống</b> · <b>đọc trang</b> · <b>đóng / quay lại</b> · <b>dừng</b>. Quên thì nói <b>“trợ giúp”</b>.</p>'+
     '</div>';
   document.body.appendChild(dlg);
   function refreshPanel(){
@@ -781,20 +798,16 @@
   function speakTTS(text,cb){
     var ss=window.speechSynthesis;
     if(!ss||!window.SpeechSynthesisUtterance){cb&&cb(false,'unsupported');return}
-    var done=false,w,wasListening=!!S.voice;
+    var done=false,w;
     function finish(ok,reason){
       if(done)return;
       done=true;
       if(w)clearTimeout(w);
-      if(wasListening&&S.voice&&cur!=='5'&&typeof A.startVoice==='function'){
-        setTimeout(function(){try{A.startVoice()}catch(e){}},140);
-      }
+      A.quietUntil=Date.now()+700; /* micro vẫn bật, chỉ bỏ qua tiếng vọng */
       cb&&cb(ok,reason);
     }
     try{
-      if(wasListening&&typeof A.stopVoice==='function'){
-        try{A.stopVoice();S.voice=true;}catch(e){}
-      }
+      A.quietUntil=Date.now()+60000;
       ss.cancel();
       var u=new SpeechSynthesisUtterance(clean(text));
       u.lang='vi-VN';
@@ -1048,11 +1061,9 @@
 
   /* ===== Màn hình chào hỏi đối tượng sử dụng ===== */
   var welcomePrompt=
-    'Chào mừng bạn đến với trang web Dấu Ấn. '
-    +'Xin cho biết bạn đang sử dụng theo đối tượng nào để trang web tự điều chỉnh phù hợp: '
-    +'1. Người dùng phổ thông, 2. Người cao tuổi, 3. Người khiếm thị, '
-    +'4. Người khiếm thính, 5. Người khiếm thanh, hoặc 6. Khuyết tật vận động. '
-    +'Bạn có thể nói trực tiếp, bấm thẻ trên màn hình, hoặc nhấn phím số từ 1 đến 6.';
+    'Chào mừng đến với Dấu Ấn. Hãy nói hoặc bấm số từ một đến sáu. '
+    +'Một, phổ thông. Hai, cao tuổi. Ba, khiếm thị. Bốn, khiếm thính. Năm, khiếm thanh. Sáu, vận động. '
+    +'Bấm phím bất kỳ để ngừng đọc.';
 
   var gateRec=null;
   function stopGateRec(){
@@ -1078,10 +1089,14 @@
       gateRec.interimResults=false;
       gateRec.maxAlternatives=3;
       if(statusEl)statusEl.textContent='Đang lắng nghe... Hãy nói đối tượng của bạn (ví dụ: "người cao tuổi", "khiếm thị", "khiếm thính", "không nói được", "khuyết tật vận động").';
+      gateRec.continuous=true;
+      gateRec.onend=function(){if($('dauAnWelcomeGate')){try{gateRec.start()}catch(e){}}};
       gateRec.onresult=function(ev){
         var res=ev.results[ev.results.length-1];
-        var txt=res&&res[0]?res[0].transcript:'';
-        var matched=detectAudienceFromSpeech(txt);
+        if((window.speechSynthesis&&speechSynthesis.speaking)||Date.now()<(A.quietUntil||0))return;
+        var txt='',matched=null;
+        for(var q=0;res&&q<res.length&&!matched;q++){txt=res[q].transcript;matched=detectAudienceFromSpeech(txt)}
+        if(!matched)txt=res&&res[0]?res[0].transcript:'';
         if(matched){
           if(statusEl)statusEl.textContent='Đã nhận diện: '+P[matched].name+' ("'+txt+'")';
           applyProfile(matched);
@@ -1089,8 +1104,11 @@
           if(statusEl)statusEl.textContent='Nghe được "'+txt+'". Chưa khớp nhóm đối tượng, hãy thử nói lại hoặc chọn 1–6.';
         }
       };
-      gateRec.onerror=function(){
-        if(statusEl)statusEl.textContent='Chưa thu được giọng nói. Bạn có thể bấm "Nói để chọn đối tượng" hoặc chọn trực tiếp 1–6.';
+      gateRec.onerror=function(ev){
+        if(ev&&(ev.error==='not-allowed'||ev.error==='service-not-allowed')){
+          gateRec.onend=null;
+          if(statusEl)statusEl.textContent='Chưa được cấp quyền micro. Hãy bấm phím 1–6 hoặc bấm vào thẻ.';
+        }
       };
       gateRec.start();
     }catch(e){}
@@ -1260,6 +1278,7 @@
         }
       }
       if($('dauAnWelcomeGate')){
+        try{window.speechSynthesis&&speechSynthesis.cancel()}catch(x){}
         if(['1','2','3','4','5','6'].indexOf(e.key)>=0){
           e.preventDefault();
           applyProfile(e.key);
