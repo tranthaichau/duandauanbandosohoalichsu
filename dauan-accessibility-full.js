@@ -188,6 +188,8 @@
     else if(t==='dừng cuộn'){}
     else if(t==='đọc nhanh hơn'||t==='đọc chậm hơn'){rate=Math.max(0.5,Math.min(1.8,rate+(t==='đọc nhanh hơn'?0.2:-0.2)));speak('Tốc độ đọc mới')}
     else if(t==='đọc lại')speak(last||'Chưa có gì để đọc lại');
+    else if(t==='đi đâu'){var pg=Object.keys(PAGES).join(', ');speak('Bạn có thể mở: '+pg+'. Hoặc nói đọc trang, đọc các nút, hay trợ giúp.')}
+    else if(t==='thêm chữ')changeSize(1);
     else if(t==='mấy giờ'){var d=new Date();speak('Bây giờ là '+d.getHours()+' giờ '+d.getMinutes()+' phút')}
     else if(t==='tải lại'||t==='tải lại trang')location.reload();
     else if(t==='đặt lại'){S.size=0;S.hc=S.sp=S.rm=S.big=false;apply();refreshPanel();zoomBy(0)}
@@ -209,11 +211,11 @@
     'đầu trang':'lên đầu|về đầu|trên cùng','cuối trang':'xuống cuối|đến cuối|dưới cùng',
     'quay lại':'trở lại|trở về|lùi lại|trang trước','tiến tới':'đi tiếp|trang sau',
     'đóng':'tắt đi|thoát|hủy|huỷ|đóng lại|đóng bảng','dừng':'ngừng|thôi|im lặng|dừng lại|im đi|đừng đọc',
-    'đọc trang':'đọc nội dung|đọc cho tôi|đọc màn hình|đọc bài','đọc lại':'nhắc lại|nói lại|lặp lại',
+    'đọc trang':'đọc nội dung|đọc cho tôi|đọc màn hình|đọc bài','đọc lại':'nhắc lại|nói lại|lặp lại|nghe lại|đọc lại lần nữa',
     'tăng chữ':'chữ to|chữ lớn hơn|phóng chữ|tăng cỡ chữ','giảm chữ':'chữ nhỏ|chữ bé hơn|giảm cỡ chữ',
     'bật tương phản':'chế độ tối|nền đen','tắt tương phản':'chế độ sáng|nền sáng',
     'trợ giúp':'giúp đỡ|hướng dẫn|có lệnh gì|nói được gì','đang ở đâu':'trang gì|đây là đâu|trang nào',
-    'mục tiếp':'mục sau|phần tiếp|phần sau|tiếp theo','mục trước':'phần trước',
+    'mục tiếp':'mục sau|phần tiếp|phần sau|tiếp theo|mục kế tiếp|mục kế','mục trước':'phần trước',
     'mấy giờ':'xem giờ|bây giờ là mấy giờ','hôm nay ngày mấy':'ngày bao nhiêu|hôm nay thứ mấy|xem ngày',
     'tải lại':'làm mới|tải lại trang','đặt lại':'khôi phục|mặc định',
     'mở trang chủ':'về nhà|về trang chủ|trang chính','mở bản đồ':'xem bản đồ|mở map',
@@ -221,18 +223,83 @@
     'mở trận chiến':'xem trận chiến|mở trận đánh','mở sự kiện':'xem sự kiện|mua vé|đặt vé',
     'nút tiếp':'chọn tiếp|ô tiếp','nút trước':'chọn trước|ô trước','nhấn chọn':'đồng ý|xác nhận|bấm vào đây',
     'tạm dừng':'tạm ngừng|chờ chút','tiếp tục':'đọc tiếp','cuộn tự động':'tự cuộn|tự động cuộn',
-    'tắt giọng nói':'ngừng nghe|tắt micro|tắt mic','nửa trang xuống':'xuống một chút|xuống chút','nửa trang lên':'lên một chút|lên chút'
+    'tắt giọng nói':'ngừng nghe|tắt micro|tắt mic','bật giãn dòng':'giãn dòng lên|tăng khoảng cách dòng|dãn dòng',
+    'tắt giãn dòng':'bỏ giãn dòng|bỏ dãn dòng','bật nút to':'phóng nút|nút to lên|nút lớn',
+    'tắt nút to':'bỏ nút to|nút bình thường','đọc nhanh hơn':'nói nhanh hơn|đọc nhanh lên|nói nhanh lên',
+    'đọc chậm hơn':'nói chậm hơn|đọc chậm lại|nói chậm lại','đọc tiêu đề':'liệt kê tiêu đề|đọc các tiêu đề|đọc đầu đề',
+    'xóa ô':'xoá ô|xóa chữ|xoá chữ|xóa nội dung','dừng cuộn':'ngừng cuộn|dừng tự cuộn|thôi cuộn',
+'nửa trang xuống':'xuống một chút|xuống chút','nửa trang lên':'lên một chút|lên chút'
   };
+  /* Từ đồng nghĩa bổ sung: Bắc, Trung, Nam, khẩu ngữ, gần nghĩa. Gộp vào DICT khi chạy. */
+  var DICT_EXTRA={
+    'lên':'đi lên trên|lên nữa|lên cao|kéo lên trên|cuộn lên trên|lên đi|nhích lên|nâng lên',
+    'xuống':'đi xuống dưới|xuống nữa|xuống thấp|kéo xuống dưới|cuộn xuống dưới|xuống đi|nhích xuống|hạ xuống',
+    'sang trái':'bên trái|sang bên trái|qua bên trái|trái nè|sang trái đi',
+    'sang phải':'bên phải|sang bên phải|qua bên phải|phải nè|sang phải đi',
+    'phóng to':'to ra|to thêm|lớn lên|phóng ra|zoom to|zoom in|phóng đại|làm to|to hơn|rộng ra',
+    'thu nhỏ':'nhỏ lại|nhỏ thêm|thu lại|zoom out|thu nhỏ lại|làm nhỏ|nhỏ hơn|bé lại',
+    'đầu trang':'trang đầu|đầu tiên của trang|lên tận đầu|về đầu trang|lên cùng|lên tột cùng|đầu bài|đầu nội dung',
+    'cuối trang':'trang cuối|xuống tận cuối|về cuối trang|xuống cùng|xuống tột cùng|cuối bài|cuối nội dung',
+    'quay lại':'về lại|quay về|quay trở lại|lui lại|lui|back|về trang trước|trở lại trang trước|trước đi|về trước',
+    'tiến tới':'tới trang sau|đi tới|tiến lên|tới đây|qua trang sau|forward|tiếp đi',
+    'đóng':'đóng nè|đóng giùm|tắt bảng|tắt hộp|đóng hộp|đóng cửa sổ|đóng đi|bỏ qua|thôi đóng|close',
+    'dừng':'dừng nè|dẹp|dẹp đi|ngưng|ngừng đọc|đọc dừng|tắt tiếng|im|im đi|câm|đủ rồi|thôi đi|stop',
+    'đọc trang':'đọc giùm|đọc dùm|đọc ni|đọc cho nghe|đọc đi|đọc hết|đọc hết trang|đọc hết nội dung|coi nội dung|nghe nội dung|đọc nội dung trang|đọc toàn bộ|đọc toàn trang|read',
+    'đọc lại':'đọc lại nè|nghe lại đi|đọc thêm lần nữa|nói lại nữa|nhắc lại đi|đọc lại đi|đọc lần nữa',
+    'tăng chữ':'chữ to lên|to chữ|chữ to hơn|tăng cỡ|cỡ chữ to hơn|phóng chữ|tăng size|chữ lớn lên|to chữ lên',
+    'giảm chữ':'chữ nhỏ lại|nhỏ chữ|giảm cỡ|cỡ chữ nhỏ hơn|thu chữ|giảm size|chữ bé lại|nhỏ chữ lại',
+    'bật tương phản':'bật độ tương phản|tương phản cao|chế độ tương phản|nền tối|tối màu|nền tối lên|bật tối',
+    'tắt tương phản':'tắt độ tương phản|tương phản thường|bỏ tương phản|nền sáng lại|sáng lại|bỏ nền tối|tắt chế độ tối',
+    'trợ giúp':'giúp với|giúp tui|hướng dẫn tui|có lệnh nào|lệnh gì|biết nói gì|nói gì được|chỉ cách dùng|hướng dẫn|cách dùng|help',
+    'đang ở đâu':'đang ở trang nào|trang này là gì|đây là trang gì|mình ở đâu|ở đâu đây|tôi đang ở đâu',
+    'mục tiếp':'phần kế|mục kế|mục kế tiếp|phần kế tiếp|cái tiếp|mục tới|phần tới',
+    'mục trước':'phần kế trước|mục trước đó|phần trước đó|phần trên|mục trên',
+    'mấy giờ':'mấy giờ rồi|giờ mấy rồi|mấy giờ ri|giờ răng rồi|giờ là mấy|bây giờ mấy giờ|xem giờ đi|giờ bây giờ|giờ nào rồi|mấy giờ nè',
+    'hôm nay ngày mấy':'hôm nay thứ mấy|hôm nay ngày gì|hôm nay ngày bao nhiêu|ngày hôm nay|hôm nay là ngày mấy|hôm nay mồng mấy',
+    'tải lại':'load lại|tải lại đi|reload|làm mới trang|làm mới lại|tải lại nè|refresh',
+    'đặt lại':'reset|đặt lại mặc định|về mặc định|trở về mặc định|mặc định lại|làm lại từ đầu',
+    'mở trang chủ':'về trang chủ nè|về trang chủ đi|vô trang chủ|vào trang chủ|mở trang đầu|về trang đầu|về nhà|home|trang nhà|về trang nhà',
+    'mở bản đồ':'vô bản đồ|vào bản đồ|mở bản đồ đi|xem bản đồ đi|bản đồ|map|mở map|coi bản đồ|xem map',
+    'mở địa danh':'vô địa danh|vào địa danh|coi địa danh|xem địa danh đi|địa danh|mở địa điểm|xem địa điểm|vô địa điểm|mở chỗ',
+    'mở nhân vật':'vô nhân vật|vào nhân vật|coi nhân vật|xem nhân vật đi|nhân vật|mở danh nhân|xem danh nhân|mở người|vô danh nhân',
+    'mở trận chiến':'vô trận chiến|vào trận chiến|coi trận chiến|xem trận chiến đi|trận chiến|trận đánh|mở trận đánh|xem trận đánh|vô trận đánh',
+    'mở sự kiện':'vô sự kiện|vào sự kiện|coi sự kiện|xem sự kiện đi|sự kiện|mở biến cố|xem biến cố|vô biến cố|lịch sử|đặt vé|mua vé',
+    'nút tiếp':'nút kế|nút kế tiếp|nút tới|nút sau|chọn nút tiếp|nút kế bên|nút bên cạnh',
+    'nút trước':'nút trước đó|nút kế trước|nút phía trước|chọn nút trước|nút trước nó',
+    'nhấn chọn':'chọn cái này|chọn đi|bấm đi|nhấn đi|xác nhận đi|ok|okay|đồng ý đi|chốt|chốt đi|ấn đi|ấn vào',
+    'tạm dừng':'tạm ngưng|dừng tạm|tạm thời dừng|đợi chút|chờ tí|chờ một chút|đợi tí|pause',
+    'tiếp tục':'đọc tiếp đi|tiếp đi|nói tiếp|đọc tiếp|làm tiếp|continue|tiếp tục đọc|đọc tiếp nè',
+    'cuộn tự động':'tự cuộn|tự động cuộn|cuộn tự đi|cuộn tự động đi|cuộn liên tục|cuộn luôn|cuộn tiếp|auto scroll',
+    'tắt giọng nói':'ngừng nghe|tắt micro|tắt mic|tắt nghe|thôi nghe|thôi điều khiển|tắt điều khiển|ngưng nghe|tắt nghe đi',
+    'bật giãn dòng':'giãn dòng ra|dãn dòng|giãn dòng đi|dãn dòng ra|tăng khoảng cách chữ|cách dòng rộng hơn|dòng rộng ra|bật dãn dòng',
+    'tắt giãn dòng':'bỏ dãn dòng|bỏ giãn dòng|dòng bình thường|tắt dãn dòng|thu dòng lại|dòng bình thường lại',
+    'bật nút to':'nút to ra|nút lớn ra|phóng nút|nút to lên|nút lớn lên|bật nút lớn|nút to hơn|phóng to nút',
+    'tắt nút to':'bỏ nút to|nút bình thường|nút nhỏ lại|nút nhỏ|tắt nút lớn|bỏ nút lớn|nút lớn lại',
+    'đọc nhanh hơn':'nói nhanh hơn|đọc nhanh lên|nói nhanh lên|đọc nhanh nhanh|đọc lẹ hơn|nói lẹ lên|đọc lẹ lên|nhanh lên|nói nhanh xíu|đọc nhanh xíu',
+    'đọc chậm hơn':'nói chậm hơn|đọc chậm lại|nói chậm lại|đọc chậm xíu|nói chậm xíu|đọc từ từ|nói từ từ|nói chậm chậm|đọc chậm chậm|chậm lại',
+    'đọc tiêu đề':'liệt kê tiêu đề|đọc các tiêu đề|đọc đầu đề|đọc tựa đề|đọc các tựa|đọc các phần|đọc các mục|tiêu đề là gì|có tiêu đề gì',
+    'xóa ô':'xoá ô|xóa chữ|xoá chữ|xóa nội dung|xóa trắng ô|xoá trắng ô|xóa hết chữ|xoá hết chữ|xóa sạch|xoá sạch|xóa nội dung ô',
+    'dừng cuộn':'ngừng cuộn|dừng tự cuộn|thôi cuộn|dừng cuộn đi|ngưng cuộn|tắt cuộn tự động|tắt tự cuộn|thôi tự cuộn',
+    'nửa trang xuống':'xuống nửa trang|xuống vừa vừa|xuống xíu|xuống một tí|xuống một tẹo|xuống tí|nhích xuống|cuộn xuống chút|xuống chút xíu',
+    'nửa trang lên':'lên nửa trang|lên vừa vừa|lên xíu|lên một tí|lên một tẹo|lên tí|nhích lên|cuộn lên chút|lên chút xíu',
+    'đọc các nút':'liệt kê nút|kể các nút|đọc danh sách nút|nút nào có|có nút gì|đọc các nút đi|đọc các liên kết|đọc các link|liệt kê link',
+    'đi đâu':'đi đâu được|dạo quanh|có gì đây|có trang nào|các trang nào|có những trang nào',
+    'thêm chữ':'chữ to thêm|tăng thêm chữ|to thêm chữ',
+  };
+  for(var __k in DICT_EXTRA)DICT[__k]=(DICT[__k]?DICT[__k]+'|':'')+DICT_EXTRA[__k];
   function plain(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+  function phon(x){return plain(x).replace(/[^a-z0-9]/g,'').replace(/gi|r/g,'d').replace(/tr/g,'ch').replace(/x/g,'s').replace(/v/g,'d').replace(/[cq]/g,'k').replace(/ui/g,'uy')}
   function dist(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
   function normalize(t){
     t=t.toLowerCase().normalize('NFC').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
     if(/^(nhập|tìm) /.test(t))return t;
-    t=t.replace(/^((làm ơn|hãy|giúp tôi|cho tôi|tôi muốn|bạn ơi) )+/,'').replace(/( (đi|nhé|nha|giùm|giúp tôi))+$/,'');
+    t=t.replace(/^((làm ơn|hãy|giúp tôi|cho tôi|tôi muốn|bạn ơi|thử|xin|anh ơi|chị ơi|cô ơi|bác ơi|chú ơi|ông ơi|bà ơi|em ơi|tui|mình|em|con|cháu|dạ|ạ|ơi|với|nha|nghen|nè) )+/,'').replace(/( (đi|nhé|nha|giùm|dùm|giúp tôi|nè|ni|dzô|nghen|hen|ha|với|coi|đi nè|ạ|dạ|ơi|nha))+$/,'');
     var k,all=[];
     for(k in DICT)[k].concat(DICT[k].split('|')).forEach(function(w){all.push([w,k])});
     var hit=all.filter(function(p){return p[0]===t})[0];
-    if(!hit&&t.length>=7)hit=all.filter(function(p){return p[0].length>=7&&dist(plain(p[0]),plain(t))<=(p[0].length>=11?2:1)})[0];
+    if(!hit)hit=all.filter(function(p){return plain(p[0])===plain(t)})[0];
+    if(!hit&&t.length>=3)hit=all.filter(function(p){return phon(p[0])===phon(t)})[0];
+    if(!hit&&t.length>=4)hit=all.filter(function(p){return p[0].length>=4&&dist(plain(p[0]),plain(t))<=(p[0].length>=11?2:1)})[0];
     return hit?hit[1]:t;
   }
   function more(t){
@@ -252,11 +319,31 @@
     return true;
   }
 
+  /* ===== Cấu hình AI (tùy chọn) =====
+     Điền địa chỉ backend của bạn. Backend giữ API key, KHÔNG đặt key trong file này.
+     Để trống ('') thì chỉ dùng nhận diện giọng nói của trình duyệt. */
+  var AI={intentUrl:'',timeout:2500};
+  function askAI(alts,targets,cb){
+    if(!AI.intentUrl||!window.fetch){cb(null);return}
+    var ctl=window.AbortController?new AbortController():null;
+    var tm=setTimeout(function(){if(ctl)ctl.abort();cb(null)},AI.timeout);
+    fetch(AI.intentUrl,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl?ctl.signal:undefined,
+      body:JSON.stringify({alternatives:alts,page:document.title,lang:'vi-VN',
+        commands:Object.keys(DICT).concat(Object.keys(PAGES)),targets:targets})})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){clearTimeout(tm);cb(j&&typeof j.command==='string'&&j.command?j.command:null)})
+      .catch(function(){clearTimeout(tm);cb(null)});
+  }
+  function visibleLabels(){
+    try{return targets(true,true).slice(0,40).map(function(e,i){return {n:i+1,label:short(e)}})}catch(e){return []}
+  }
+
   /* ===== Điều khiển giọng nói v2: đánh số, chọn theo tên, biểu mẫu, đọc chính tả ===== */
   function fold(x){return plain(clean(x).toLowerCase()).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
   var NUMW={'không':0,'một':1,'mốt':1,'hai':2,'ba':3,'bốn':4,'tư':4,'năm':5,'lăm':5,'sáu':6,'bảy':7,'bẩy':7,'tám':8,'chín':9};
   function viNum(s){
     s=clean(String(s||'')).toLowerCase();
+    s=s.replace(/mưới/g,'mười').replace(/nhứt/g,'nhất').replace(/^nhăm$/,'năm').replace(/ nhăm$/,' năm').replace(/ lẻ /g,' ').replace(/ linh /g,' ');
     if(/^\d{1,3}$/.test(s))return +s;
     if(s==='nhất')return 1;
     if(s==='nhì')return 2;
@@ -593,11 +680,12 @@
   }
   function numberCmd(t,alts){
     var m,verb='',w,n,list,el;
+    t=t.replace(/^số\s+(?=\d|[^\s]+)/,'');
     if(/^(hiện số|đánh số|hiện các số|hiện số thứ tự|bật số)$/.test(t)){showNum(true);reply('Đã hiện số trên các nút. Nói số để chọn, hoặc nói ẩn số.');return true}
     if(/^(ẩn số|tắt số|ẩn các số|bỏ số)$/.test(t)){showNum(false);reply('Đã ẩn số',true);return true}
     m=t.match(/^(?:(chọn|bấm|nhấn|nhấp|click|mở|vào|xem|đọc|nghe|mô tả)\s+)?(?:(?:vào|ở)\s+)?(?:(?:số|mục|nút|liên kết|link|ô|thứ)\s+)+(.+)$/);
     if(m){verb=m[1]||'';w=m[2]}
-    else if(NUM.on&&(m=t.match(/^(?:(chọn|bấm|nhấn|click)\s+)?(\d{1,2}|[^\s]+(?: [^\s]+){0,2})$/))){verb=m[1]||'';w=m[2]}
+    else if((m=t.match(/^(?:(chọn|bấm|nhấn|click)\s+)?(\d{1,3}|[^\s]+(?: [^\s]+){0,2})$/))&&(NUM.on||/\d/.test(m[2]))){verb=m[1]||'';w=m[2]}
     else return false;
     list=numList();
     if(/^(đầu tiên|đầu|nhất)$/.test(w))n=1;
@@ -685,17 +773,21 @@
   function startVoice(){
     var R=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!R){alert('Trình duyệt này chưa hỗ trợ điều khiển bằng giọng nói. Hãy dùng Chrome hoặc Edge.');S.voice=false;apply();return;}
-    rec=new R();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=3;
+    rec=new R();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=6;
     rec.onresult=function(ev){
       var res=ev.results[ev.results.length-1];
       var alts=Array.prototype.map.call(res,function(x){return x.transcript}).filter(Boolean);
       /* Ưu tiên cách nghe nào khớp lệnh chuẩn (giảm nghe sai) */
-      for(var q=0;q<alts.length;q++){var nn=normalize(alts[q]);if(DICT.hasOwnProperty(nn)||PAGES.hasOwnProperty(nn)){alts.unshift(alts.splice(q,1)[0]);break}}
+      var pick=-1;for(var q=0;q<alts.length&&pick<0;q++){var nn=normalize(alts[q]);if(DICT.hasOwnProperty(nn)||PAGES.hasOwnProperty(nn))pick=q}
+      if(pick<0)for(var q2=0;q2<alts.length&&pick<0;q2++){var sn=clean(alts[q2]).toLowerCase().replace(/[.,!?]/g,'').replace(/^số\s+/,'');if(/^\d{1,3}$/.test(sn)||viNum(sn)!==null)pick=q2}
+      if(pick>0)alts.unshift(alts.splice(pick,1)[0]);
       var _t=alts[0]||'';
       /* Khi máy đang đọc: bỏ qua tiếng vọng, chỉ nhận lệnh dừng */
       var busy=(window.speechSynthesis&&speechSynthesis.speaking)||Date.now()<((window.dauanAcc&&window.dauanAcc.quietUntil)||0);
       if(busy&&!/^(dừng|dừng lại|im lặng|im đi|thôi|ngừng)$/.test(clean(_t).toLowerCase().replace(/[.,!?]/g,'')))return;
       if(window.dauanAcc&&window.dauanAcc._audWrappedRun&&window.dauanAcc.run(_t,alts)===true)return;
+      var localOk=DICT.hasOwnProperty(normalize(_t))||PAGES.hasOwnProperty(normalize(_t))||viNum(clean(_t).toLowerCase().replace(/^số\s+/,''))!==null||/^\d{1,3}$/.test(clean(_t));
+      if(!localOk&&AI.intentUrl){askAI(alts,visibleLabels(),function(c){if(c)command(c,[c]);else command(_t,alts)});return}
       command(_t,alts);
     };
     rec.onerror=function(ev){if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){stopVoice();apply();refreshPanel();say('Chưa được cấp quyền dùng micro')}};
