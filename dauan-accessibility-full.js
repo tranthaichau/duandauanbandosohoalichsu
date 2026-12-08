@@ -456,12 +456,23 @@
 
   /* ----- Đánh số các mục để chọn bằng giọng nói ----- */
   var NUM={list:null,on:false,fixed:false,layer:null,t:0};
+  function revealHidden(){
+    var n=0;
+    try{
+      Array.prototype.forEach.call(document.querySelectorAll('.fade:not(.in),[data-reveal]:not(.in),.tl-dot,.tl-lab'),function(e){
+        var cs=getComputedStyle(e);
+        if(cs.opacity==='0'){e.classList.add('in');e.style.opacity='1';e.style.transform='none';n++}
+      });
+    }catch(x){}
+    return n;
+  }
   function showNum(on,els){
     var L=NUM.layer;
     if(!on){NUM.on=false;NUM.fixed=false;try{sessionStorage.removeItem('dauan_voice_num')}catch(e){}if(L)L.style.display='none';return}
     if(!L){L=NUM.layer=document.createElement('div');L.id='dauanNumLayer';L.setAttribute('aria-hidden','true');L.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:2147483000'}
     (document.querySelector('dialog[open]')||document.body).appendChild(L);
-    if(els){NUM.fixed=true;NUM.list=els}else{NUM.fixed=false;NUM.list=targets(true,true).slice(0,60)}
+    if(!els)revealHidden();
+    if(els){NUM.fixed=true;NUM.list=els}else{NUM.fixed=false;NUM.list=targets(true,true).slice(0,60);if(!NUM.list.length)NUM.list=targets(false,true).slice(0,60)}
     NUM.t=Date.now();NUM.on=true;try{sessionStorage.setItem('dauan_voice_num','1')}catch(e){}L.innerHTML='';L.style.display='block';
     NUM.list.forEach(function(e,i){
       var r=e.getBoundingClientRect(),b=document.createElement('span');
@@ -681,7 +692,7 @@
   function numberCmd(t,alts){
     var m,verb='',w,n,list,el;
     t=t.replace(/^số\s+(?=\d|[^\s]+)/,'');
-    if(/^(hiện số|đánh số|hiện các số|hiện số thứ tự|bật số)$/.test(t)){showNum(true);reply('Đã hiện số trên các nút. Nói số để chọn, hoặc nói ẩn số.');return true}
+    if(/^(hiện số|đánh số|hiện các số|hiện số thứ tự|bật số)$/.test(t)){showNum(true);var cnt=NUM.list?NUM.list.length:0;if(!cnt){reply('Chưa thấy nút nào để đánh số. Hãy thử cuộn đến phần có nút, rồi nói hiện số.');return true}reply('Đã hiện '+cnt+' số trên các nút. Nói số để chọn, hoặc nói ẩn số.');return true}
     if(/^(ẩn số|tắt số|ẩn các số|bỏ số)$/.test(t)){showNum(false);reply('Đã ẩn số',true);return true}
     m=t.match(/^(?:(chọn|bấm|nhấn|nhấp|click|mở|vào|xem|đọc|nghe|mô tả)\s+)?(?:(?:vào|ở)\s+)?(?:(?:số|mục|nút|liên kết|link|ô|thứ)\s+)+(.+)$/);
     if(m){verb=m[1]||'';w=m[2]}
@@ -722,6 +733,85 @@
   var VERBRX=/^(chọn|bấm|nhấn|nhấp|click|vào|xem|đi tới|tới|chuyển đến|chuyển tới|mở|bấm vào|nhấn vào|chọn vào|nhấp vào)\s+(.+)$/;
   var PAGENAMES=/^(trợ năng|trang chủ|bản đồ|địa danh|nhân vật|trận chiến|sự kiện|đúp|chọn)$/;
 
+
+  /* ===== Chế độ đọc màn hình kiểu TalkBack =====
+     Bật bằng: "bật talkback". Khi bật, mỗi lần nói "tiếp" máy đưa tiêu điểm sang mục kế
+     và đọc: tên mục, loại (nút, liên kết, ô nhập...), trạng thái, và vị trí (mục X trên Y). */
+  var TB={on:false,i:-1,list:[]};
+  var TB_SEL='a[href],button,input,select,textarea,summary,label,img[alt],h1,h2,h3,h4,p,li,td,th,[role=button],[role=link],[role=heading],[role=checkbox],[role=radio],[role=tab],[role=menuitem],[tabindex]:not([tabindex="-1"])';
+  function tbRole(el){
+    var r=el.getAttribute('role'),t=el.tagName;
+    if(r==='button'||t==='BUTTON'||(t==='INPUT'&&/^(button|submit|reset)$/.test(el.type)))return 'nút';
+    if(t==='A'||r==='link')return 'liên kết';
+    if(t==='INPUT'&&el.type==='checkbox'||r==='checkbox')return 'ô đánh dấu';
+    if(t==='INPUT'&&el.type==='radio'||r==='radio')return 'nút chọn';
+    if(t==='SELECT')return 'danh sách chọn';
+    if(t==='TEXTAREA'||t==='INPUT')return 'ô nhập';
+    if(/^H[1-6]$/.test(t)||r==='heading')return 'tiêu đề '+(t.charAt(1)||'');
+    if(t==='IMG')return 'hình ảnh';
+    if(r==='tab')return 'thẻ';
+    return '';
+  }
+  function tbName(el){
+    var n=el.getAttribute('aria-label')||el.getAttribute('alt')||el.getAttribute('title')||el.getAttribute('placeholder')||'';
+    if(!n&&el.tagName==='INPUT'&&el.id){var lb=document.querySelector('label[for="'+el.id+'"]');if(lb)n=lb.innerText}
+    if(!n)n=el.innerText||el.value||el.textContent||'';
+    return clean(n).slice(0,160);
+  }
+  function tbState(el){
+    var st=[];
+    if(el.disabled)st.push('đã khóa');
+    if((el.type==='checkbox'||el.type==='radio')&&el.checked)st.push('đã chọn');
+    if(el.getAttribute('aria-expanded')==='true')st.push('đang mở');
+    if(el.getAttribute('aria-expanded')==='false')st.push('đang đóng');
+    if(el.getAttribute('aria-selected')==='true')st.push('đang chọn');
+    return st.join(', ');
+  }
+  function tbCollect(){
+    var seen=[],nodes=Array.prototype.slice.call(rootEl().querySelectorAll(TB_SEL));
+    return nodes.filter(function(e){
+      if(e.closest(SKIP)||!rendered(e))return false;
+      if(seen.indexOf(e)>-1)return false;
+      if(e.closest('a,button')&&e.closest('a,button')!==e&&!BASIC.test(e.tagName))return false;
+      var ok=tbName(e)||/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName);
+      if(!ok)return false;
+      seen.push(e);return true;
+    });
+  }
+  function tbFocus(i){
+    TB.list=tbCollect();
+    if(!TB.list.length){speak('Không có mục nào trên màn hình');return}
+    TB.i=Math.max(0,Math.min(TB.list.length-1,i));
+    var el=TB.list[TB.i];
+    try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}
+    flash(el);
+    try{el.focus({preventScroll:true})}catch(e){}
+    var parts=[tbName(el),tbRole(el),tbState(el),'mục '+(TB.i+1)+' trên '+TB.list.length];
+    speak(parts.filter(Boolean).join(', '));
+  }
+  function tbCommand(t,raw){
+    var low=clean(raw||t).toLowerCase().replace(/[.,!?]/g,'');
+    var m;
+    if(/^(bật talkback|bật chế độ đọc màn hình|bật trình đọc màn hình|bật đọc màn hình)$/.test(low)){
+      TB.on=true;S.voice=true;reply('Đã bật chế độ đọc màn hình. Nói tiếp để sang mục sau, trước để lùi, chọn để bấm, đọc để nghe lại.');return true}
+    if(/^(tắt talkback|tắt chế độ đọc màn hình|tắt trình đọc màn hình|tắt đọc màn hình)$/.test(low)){
+      TB.on=false;reply('Đã tắt chế độ đọc màn hình');return true}
+    if(!TB.on)return false;
+    if(/^(tiếp|tiếp theo|kế tiếp|sang|mục tiếp|mục sau|qua mục|tới)$/.test(low)){tbFocus(TB.i+1);return true}
+    if(/^(trước|trước đó|lùi|lùi lại|mục trước|quay lại mục)$/.test(low)){tbFocus(TB.i-1);return true}
+    if(/^(đọc|đọc lại|đọc mục|nghe|đọc mục này|đọc lại mục)$/.test(low)){
+      if(TB.i<0||!TB.list[TB.i])return tbFocus(0),true;
+      var el=TB.list[TB.i];speak(tbName(el)+', '+tbRole(el)+', '+tbState(el));return true}
+    if(/^(đầu|về đầu|bắt đầu|mục đầu|mục đầu tiên)$/.test(low)){tbFocus(0);return true}
+    if(/^(cuối|mục cuối|về cuối|mục cuối cùng)$/.test(low)){TB.list=tbCollect();tbFocus(TB.list.length-1);return true}
+    if(/^(chọn|nhấn đúp|bấm đúp|mở ra|bấm|nhấn)$/.test(low)){
+      if(TB.i<0||!TB.list[TB.i]){speak('Chưa có mục nào được chọn. Nói tiếp để chọn mục.');return true}
+      activate(TB.list[TB.i]);return true}
+    if(low==='đọc tất cả'||low==='đọc hết mục'){
+      TB.list=tbCollect();speak(TB.list.slice(0,30).map(function(e,i){return (i+1)+'. '+tbName(e)+', '+tbRole(e)}).join('. '));return true}
+    return false;
+  }
+
   function command(t0,alts){
     var raw=clean(t0).replace(/[.,!?]+$/,''),low=raw.toLowerCase(),t=normalize(t0);
     alts=(alts&&alts.length)?alts:[t0];
@@ -735,6 +825,7 @@
       speechSynthesis.cancel();
     }
     say('Đã nghe: '+t);
+    if(tbCommand(t,raw))return;
     if(numberCmd(t,alts)||formCmd(t,raw,low,alts)||navCmd(t,raw,low,alts))return;
     if(more(t)||extra(t))return;
     var vm=t.match(VERBRX);
