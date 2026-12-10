@@ -98,7 +98,7 @@ footer [class*="bottom"] {
 })();
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#7a1616">
 <title>Bản đồ khám phá - Bản đồ số lịch sử TP. Hồ Chí Minh | DẤU ẤN</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -481,14 +481,61 @@ img,video,iframe{height:auto}
 </style>
 <style id="gate-layout">
 #dauAnWelcomeGate{align-items:center!important;justify-content:center!important;padding:12px!important}
-#dauAnWelcomeGate>div{width:min(92vw,620px)!important;max-height:92vh!important;padding:18px 18px 16px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;text-align:center!important;margin:auto!important;box-sizing:border-box!important}
-#dauAnWelcomeGate h2{font-size:clamp(17px,4.4vw,24px)!important;line-height:1.3!important;margin:0!important;padding-right:34px!important}
-#dauAnWelcomeGate p{font-size:clamp(12.5px,3.4vw,15px)!important;line-height:1.5!important;margin:0!important}
+#dauAnWelcomeGate>div{width:min(92vw,560px)!important;max-height:90vh!important;padding:16px 16px 14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;text-align:center!important;margin:auto!important;box-sizing:border-box!important}
+#dauAnWelcomeGate h2{font-size:clamp(14px,3.1vw,18px)!important;line-height:1.3!important;margin:0!important;padding:0 30px!important}
+#dauAnWelcomeGate p{font-size:clamp(10.5px,2.4vw,12px)!important;line-height:1.45!important;margin:0!important;text-align:center!important}
 #dauAnWelcomeGate>div>*{margin:0!important}
-#dauAnWelcomeGate button{font-size:clamp(12.5px,3.4vw,15px)!important}
-#dauAnWelcomeGate>div>div{padding:10px 12px!important;text-align:left!important}
-#dauAnWelcomeGate>div>div h3,#dauAnWelcomeGate>div>div strong{font-size:clamp(14px,3.8vw,16px)!important;margin:0 0 4px!important}
-#dauAnWelcomeGate>div>div p{font-size:clamp(12px,3.2vw,13.5px)!important}
+#dauAnWelcomeGate button{font-size:clamp(10.5px,2.4vw,12.5px)!important;position:relative!important}
+#dauAnWelcomeGate [style*="space-between"]{justify-content:center!important;position:relative!important;margin-top:4px!important}
+#dauAnWelcomeGate>div>div{padding:8px 10px!important;text-align:center!important}
+#dauAnWelcomeGate>div>div h3,#dauAnWelcomeGate>div>div strong{font-size:clamp(11px,2.7vw,13px)!important;margin:0 0 3px!important;text-align:center!important}
+#dauAnWelcomeGate>div>div p{font-size:clamp(10px,2.3vw,11.5px)!important;text-align:center!important}
+#dauAnWelcomeGate .dg-gx{width:30px!important;height:30px!important;line-height:28px!important;font-size:14px!important;top:8px!important;right:8px!important}
+</style>
+<style id="acc-typo">
+html body #dauanAcc>div>div:first-child{display:grid!important;grid-template-columns:40px 1fr 40px!important;align-items:center!important;gap:6px}
+html body #dauanAcc h2{font-size:1rem!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.05em!important;text-align:center!important;margin:0!important;color:#7a1616!important}
+html body #dauanAcc h3{font-size:.9rem!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.04em!important;text-align:center!important;margin:14px 0 6px!important}
+html body #dauanAcc .ac-row{justify-content:center!important;gap:8px!important}
+html body #dauanAcc .ac-row button{font-size:.9rem!important;padding:6px 12px!important}
+html body #dauanAcc .ck{font-size:.9rem!important;line-height:1.4!important;font-weight:600!important}
+html body #dauanAcc [data-x]{font-size:1rem!important}
+</style>
+<style id="gate-title">
+html body #dauAnGateTitle{text-transform:uppercase!important;font-weight:800!important;font-size:clamp(14px,3.3vw,19px)!important;line-height:1.35!important;letter-spacing:.02em!important;text-align:center!important;padding:0 28px!important;margin:0!important}
+</style>
+<style id="gate-title-elegant">
+html body #dauAnGateTitle{font-family:Georgia,"Times New Roman",Times,serif!important;text-transform:uppercase!important;font-weight:600!important;font-size:clamp(13.5px,3.2vw,18px)!important;line-height:1.4!important;letter-spacing:.09em!important;color:#e6c067!important;text-align:center!important;padding:0 30px 12px!important;margin:0!important;position:relative!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important;word-spacing:.06em!important}
+html body #dauAnGateTitle::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:1px;background:#e6c067;opacity:.8}
+</style>
+<style id="mobile-no-overflow">
+/* Điện thoại / máy tính bảng: trang vừa khung hiển thị, không kéo lướt ngang */
+@media (max-width:991px){
+  html,body{max-width:100%;width:100%;overflow-x:clip}
+  body{position:relative}
+  .wrap{max-width:100%;box-sizing:border-box}
+  section,main,footer,header{max-width:100%}
+}
+</style>
+<style id="wc-fit">
+html body #wc-veil:not([hidden]){align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+html body #wc-modal{width:min(92vw,400px)!important;max-width:400px!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:auto!important;margin:auto!important;border-radius:16px!important;box-sizing:border-box!important}
+html body .wc-hero{min-height:0!important;height:auto!important;max-height:38vh!important;padding:16px 12px!important;box-sizing:border-box!important}
+html body .wc-kicker{font-size:clamp(8.5px,2.2vw,10.5px)!important;letter-spacing:.18em!important}
+html body .wc-city{font-size:clamp(19px,5.6vw,28px)!important;line-height:1.1!important}
+html body .wc-sub{font-size:clamp(8.5px,2.3vw,10.5px)!important;letter-spacing:.12em!important}
+html body .wc-script{font-size:clamp(20px,6vw,32px)!important;line-height:1.1!important}
+html body .wc-banner{font-size:clamp(10px,2.6vw,12px)!important;padding:8px 12px!important;max-width:100%!important;box-sizing:border-box!important}
+html body .wc-small{font-size:clamp(8.5px,2.1vw,10px)!important}
+html body .wc-body{padding:12px 14px 14px!important;box-sizing:border-box!important}
+html body .wc-label{font-size:12.5px!important;margin:0 0 6px!important}
+html body .wc-cur{font-size:13.5px!important;padding:9px 12px!important;min-height:0!important}
+html body .wc-cta{font-size:clamp(13px,3.6vw,15px)!important;padding:11px 12px!important;margin-top:10px!important}
+html body .wc-close{width:30px!important;height:30px!important;top:8px!important;right:8px!important}
+</style>
+<style id="edit-above-overlay">
+.ed-bar{z-index:2147483500!important}
+#ed-panel{z-index:2147483500!important}
 </style>
 </head>
 <body>
@@ -2874,7 +2921,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   /* ---- giao diện ---- */
   function buildUI(){
     var bar=document.createElement('div'); bar.className='ed-bar';
-    bar.innerHTML='<button type="button" id="edToggle">✎ Sửa trang: chữ · ảnh · video · âm thanh</button>';
+    bar.innerHTML='<button type="button" id="edToggle">✎ Sửa trang</button>';
     document.body.appendChild(bar);
     var pn=document.createElement('div'); pn.id='ed-panel';
     pn.innerHTML=
@@ -3074,7 +3121,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   function setEdit(on){
     editing=!!on;
     document.body.classList.toggle('ed-on',editing);
-    if(ui){ ui.pn.classList.toggle('on',editing); ui.toggle.textContent=editing?'✓ Xong chỉnh sửa':'✎ Sửa trang: chữ · ảnh · video · âm thanh'; placePanel() }
+    if(ui){ ui.pn.classList.toggle('on',editing); ui.toggle.textContent=editing?'✓ Xong chỉnh sửa':'✎ Sửa trang'; placePanel() }
     if(!editing){ clearSel(); boxMode=false }
   }
   document.addEventListener('click',function(e){
@@ -3936,7 +3983,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
 
     var h2=DOC.createElement('h2');
     h2.id='dauAnGateTitle';
-    h2.textContent='Chào mừng đến với Dấu Ấn — Bạn đang sử dụng ở nhóm đối tượng nào?';
+    h2.textContent='Chào mừng đến với Dấu Ấn - Bạn đang sử dụng ở nhóm đối tượng nào?';
     h2.style.cssText='margin:0 0 8px;font-size:24px;line-height:1.3;color:#facc15';
 
     var sub=DOC.createElement('p');
@@ -5616,21 +5663,40 @@ window.dauanAI=(function(){
   var store=load();
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
   var QUAD=['access','audience','tnmic','badge'],GM=14,LABEL={access:'Trợ năng',audience:'Đối tượng',tnmic:'Micro điều khiển giọng nói',badge:'Huy hiệu'};
+  function placeAt(el,vx,vy){
+    el.style.left='100px';el.style.top='100px';
+    var r=el.getBoundingClientRect();
+    var fx=(r.left/100)||1,fy=(r.top/100)||1;
+    el.style.left=(vx/fx)+'px';el.style.top=(vy/fy)+'px';
+    var r2=el.getBoundingClientRect();
+    el.style.left=((parseFloat(el.style.left)||0)+(vx-r2.left)/fx)+'px';
+    el.style.top=((parseFloat(el.style.top)||0)+(vy-r2.top)/fy)+'px';
+  }
+  function quadBD(){var v=NaN;try{v=parseFloat(localStorage.getItem('dauan_quad_bd'))}catch(e){}return isFinite(v)&&v>=0?v:96}
+  /* Xếp 4 nút thành MỘT CỘT liền nhau sát lề, cách nhau vừa đủ (không dính, không xa) */
   function arrangeQuad(side,all){
-    var items=[];document.querySelectorAll('[data-mv]').forEach(function(x){if(QUAD.indexOf(x.dataset.mv)<0||(!all&&x._mvLocked&&x._mvLocked()))return;items.push(x)});
-    if(!items.length)return;
-    items.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});
-    var maxW=0,maxH=0;items.forEach(function(x){var r=x.getBoundingClientRect();maxW=Math.max(maxW,r.width);maxH=Math.max(maxH,r.height)});
-    var top=100,bottom=Math.max(top+maxH,window.innerHeight-100),band=bottom-top,n=items.length;
-    var gap=n>1?Math.max(8,(band-n*maxH)/(n-1)):0;
-    items.forEach(function(x,i){
-      var r=x.getBoundingClientRect();
-      var y=top+i*(maxH+gap)+(maxH-r.height)/2;
-      var xx=side==='left'?GM+(maxW-r.width)/2:window.innerWidth-GM-maxW+(maxW-r.width)/2;
-      x.style.left=xx+'px';x.style.top=y+'px';
-      x.dataset.mvMoved='1';setTimeout(function(){x.dataset.mvMoved=''},0);
-      if(x._mvPersist)x._mvPersist();
+    var order=['badge','tnmic','audience','access'],items=[];
+    order.forEach(function(k){
+      var x=document.querySelector('[data-mv="'+k+'"]');
+      if(!x||getComputedStyle(x).display==='none')return;
+      if(!all&&x._mvLocked&&x._mvLocked())return;
+      items.push(x);
     });
+    if(!items.length)return;
+    var GAP=10,vh=window.innerHeight,vw=window.innerWidth;
+    var hs=items.map(function(x){return x.getBoundingClientRect().height});
+    var total=hs.reduce(function(a,b){return a+b},0)+GAP*(items.length-1);
+    var bd=Math.max(8,Math.min(quadBD(),Math.max(8,vh-total-70)));
+    var y=vh-bd;
+    for(var i=items.length-1;i>=0;i--){
+      var x=items[i],r=x.getBoundingClientRect();
+      y-=r.height;
+      var xx=side==='left'?GM:Math.max(0,vw-GM-r.width);
+      placeAt(x,xx,Math.max(8,y));
+      y-=GAP;
+      x.dataset.mvMoved='1';(function(z){setTimeout(function(){z.dataset.mvMoved=''},0)})(x);
+      if(x._mvPersist)x._mvPersist();
+    }
   }
   function speakTxt(t){try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';speechSynthesis.speak(u)}}catch(e){}}
   function inEdit(){return document.body.classList.contains('ed-on')}
@@ -5723,7 +5789,7 @@ window.dauanAI=(function(){
           if(!moved)return;
           var cx=0;items.forEach(function(it){var rc=it.el.getBoundingClientRect();cx+=rc.left+rc.width/2});cx/=(items.length||1);
           var toLeft=cx<innerWidth/2;
-          items.forEach(function(it){var rc=it.el.getBoundingClientRect();it.el.style.left=(toLeft?GM:Math.max(0,innerWidth-rc.width-GM))+'px';it.el.dataset.mvMoved='1';setTimeout(function(){it.el.dataset.mvMoved=''},0);if(it.el._mvPersist)it.el._mvPersist()});try{localStorage.setItem('dauan_quad_side',toLeft?'left':'right')}catch(e){}arrangeQuad(toLeft?'left':'right')}
+          items.forEach(function(it){var rc=it.el.getBoundingClientRect();it.el.style.left=(toLeft?GM:Math.max(0,innerWidth-rc.width-GM))+'px';it.el.dataset.mvMoved='1';setTimeout(function(){it.el.dataset.mvMoved=''},0);if(it.el._mvPersist)it.el._mvPersist()});try{localStorage.setItem('dauan_quad_side',toLeft?'left':'right');var mb=0;items.forEach(function(it){mb=Math.max(mb,it.el.getBoundingClientRect().bottom)});localStorage.setItem('dauan_quad_bd',String(Math.max(8,Math.min(innerHeight-mb,innerHeight-160))))}catch(e){}arrangeQuad(toLeft?'left':'right')}
         document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
       });
     }
@@ -5739,10 +5805,10 @@ window.dauanAI=(function(){
     if(rs.every(function(r){return r.target.closest&&r.target.closest('.mv-h')}))return;
     queue();
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
-  window.addEventListener('resize',function(){if(!isMob())autoArr()});
+  var rzT=null;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(autoArr,250)});
   function titleScale(){var b=document.querySelector('header.nav .brand')||document.querySelector('.brand');var fs=b?parseFloat(getComputedStyle(b).fontSize):16;var v=Math.max(0.6,Math.min(1.6,(fs||16)/16));return (isMob()?v:v*0.7).toFixed(2)}
-  function autoArr(){var zs=titleScale();quadEls().forEach(function(x){x.style.zoom=zs});if(isMob())return;var sd=null;try{sd=localStorage.getItem('dauan_quad_side')}catch(e){}arrangeQuad(sd||'left')}
-  setTimeout(autoArr,900);setTimeout(autoArr,2200);
+  function autoArr(){var zs=titleScale();quadEls().forEach(function(x){x.style.zoom=zs});var sd=null;try{sd=localStorage.getItem('dauan_quad_side')}catch(e){}arrangeQuad(sd||(isMob()?'right':'left'))}
+  setTimeout(autoArr,900);setTimeout(autoArr,2200);setTimeout(autoArr,4500);
   /* ----- Điện thoại (màn hình <= 600px): thu nhỏ 4 icon, ẩn trong trợ năng; nhấn 3 lần vào trợ năng để hiện/ẩn ----- */
   var MOB_MAX=600,mobTaps=0,mobT=null;
   function isMob(){return window.innerWidth<=MOB_MAX||(window.innerWidth<=900&&!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))}
@@ -5960,7 +6026,8 @@ window.dauanVoiceData=(function(){
   var KEY='dauan_help_seen';
   var css='#dgHelpBtn.dg-fixed{position:fixed;right:14px;top:12px;z-index:9996;width:40px;height:40px;border-radius:50%;border:2px solid #7a1616;background:#fff8e8;color:#7a1616;font:700 20px/36px Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0}'+
    'header.nav{position:sticky;top:0;z-index:9990}'+
-   '#dgHelpBtn{background:#7a1616!important;color:#fff!important;border:2px solid #f5c542!important;width:40px;height:40px;min-width:40px;border-radius:50%;font:700 20px/36px Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0 4px;box-shadow:0 0 0 3px rgba(245,197,66,.35)!important;cursor:pointer}'+
+   '#dgHelpBtn{background:#7a1616!important;color:#fff!important;border:2px solid #f5c542!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;aspect-ratio:1/1;border-radius:50%!important;font:700 17px/1 Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;margin:0 4px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(245,197,66,.3)!important;cursor:pointer}'+
+   '@media (max-width:600px){#dgHelpBtn{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;font-size:16px!important}}'+
    '#dgHelp{border:none;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#fffdf7;color:#2a1a14;box-shadow:0 10px 40px rgba(0,0,0,.35)}'+
    '#dgHelp::backdrop{background:rgba(20,8,6,.55)}'+
    '#dgHelp .hg-in{padding:18px 20px;overflow:auto;max-height:calc(100vh - 24px);font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5}'+
@@ -6021,6 +6088,103 @@ window.dauanVoiceData=(function(){
   ensureX();
 })();
 </script>
+<style id="dauan-fix-tran">
+/* Không cho kéo trang ra ngoài theo chiều ngang */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+/* Điện thoại: cho chữ khối Liên hệ (email) xuống dòng để không tràn màn hình. Giữ nguyên hai cột và cỡ chữ. */
+@media (max-width:620px){
+  html body footer.footer .fct li .ft,html body footer.footer .fct li .ft a,html body footer.footer .fct li .fnw{white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important;text-align:left!important}
+}
+</style>
+<style id="round-fix">
+/* ===== round-fix: nút/ô tròn luôn tròn đều, tự co giãn theo màn hình ===== */
+:root{--rb:clamp(34px,9.5vw,40px);--rb-l:clamp(38px,10.5vw,44px)}
+
+/* 1) Cụm nút trên thanh đầu trang: tài khoản, "?", ngôn ngữ, sáng/tối, menu */
+html body .nav .tools{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:clamp(4px,1.6vw,8px)!important}
+html body .nav .icon-btn,
+html body .nav #dgHelpBtn,
+html body #dgHelpBtn{
+  box-sizing:border-box!important;
+  width:var(--rb)!important;height:var(--rb)!important;
+  min-width:var(--rb)!important;min-height:var(--rb)!important;
+  max-width:var(--rb)!important;max-height:var(--rb)!important;
+  flex:0 0 var(--rb)!important;aspect-ratio:1/1!important;
+  padding:0!important;margin:0!important;border-radius:50%!important;
+  align-items:center!important;justify-content:center!important;
+  line-height:1!important;overflow:hidden}
+html body .nav .icon-btn:not(.burger),
+html body #dgHelpBtn{display:inline-flex!important}
+html body .nav .burger{display:none!important}
+html body .nav .icon-btn i,html body .nav .acct-btn i{line-height:1;font-size:clamp(14px,4.2vw,17px)}
+html body #dgHelpBtn{font-size:clamp(15px,4.6vw,18px)!important;font-weight:700}
+html body #dgHelpBtn.dg-fixed{position:fixed}
+@media(max-width:991px){
+  html body .nav .burger{display:inline-flex!important}
+  html body .nav .acct-btn{
+    box-sizing:border-box!important;display:inline-flex!important;
+    width:var(--rb)!important;height:var(--rb)!important;
+    min-width:var(--rb)!important;min-height:var(--rb)!important;
+    max-width:var(--rb)!important;max-height:var(--rb)!important;
+    flex:0 0 var(--rb)!important;aspect-ratio:1/1!important;
+    padding:0!important;margin:0!important;border-radius:50%!important;
+    align-items:center!important;justify-content:center!important;gap:0!important;line-height:1!important}
+  html body .nav .acct-btn span{display:none!important}
+}
+@media(min-width:992px){
+  /* máy tính: nút Đăng ký là viên thuốc, cao đúng bằng các nút tròn */
+  html body .nav .acct-btn{box-sizing:border-box;height:var(--rb)!important;min-height:var(--rb)!important;flex:none!important;padding:0 16px!important;line-height:1}
+}
+
+/* 2) Nút tròn khác: đóng hộp thoại, xoá, mạng xã hội, icon chân trang, nút tài khoản nổi */
+.icon-btn,.dlg-x,.adlg-x,.dp-x,.wc-close,.dd-del,#dauanAccBtn,
+.footer .soc a,.footer .soc button,.footer .fct .fi,
+.maplibregl-popup-close-button{
+  aspect-ratio:1/1;flex-shrink:0;box-sizing:border-box;border-radius:50%;padding:0;line-height:1}
+.dlg-x,.adlg-x,.dp-x,.wc-close{width:var(--rb-l);height:var(--rb-l);min-width:0;min-height:0}
+.dd-del{min-width:0;min-height:0}
+.footer .soc a,.footer .soc button{width:clamp(36px,10vw,42px);height:clamp(36px,10vw,42px);min-width:0;min-height:0;display:inline-grid;place-items:center}
+.footer .fct .fi{flex:0 0 clamp(32px,9vw,36px);width:clamp(32px,9vw,36px);height:clamp(32px,9vw,36px)}
+#dauanAccBtn{width:clamp(46px,13vw,54px)!important;height:clamp(46px,13vw,54px)!important;min-width:0!important;min-height:0!important}
+
+/* 3) Avatar, chấm mốc, ghim: không bị bóp méo trong flex/grid */
+.avatar,.jr-av,.acc .av,.tl-dot,.tl-ic,.pin,.mp,.jr-dot{aspect-ratio:1/1;flex-shrink:0}
+.avatar,.jr-av,.acc .av{object-fit:cover}
+
+/* 4) Nút tròn tạo bằng JavaScript (style gắn trực tiếp) */
+[style*="border-radius:50%"],[style*="border-radius: 50%"]{aspect-ratio:1/1;flex-shrink:0}
+button[style*="border-radius:50%"],button[style*="border-radius: 50%"]{min-width:0!important;min-height:0!important;padding:0!important;line-height:1}
+@media(hover:none) and (pointer:coarse){
+  .icon-btn,.dlg-x,.adlg-x,.dp-x,.wc-close,.dd-del,.footer .soc a,.footer .soc button,#dauanAccBtn{min-height:0}
+}
+/* ===== /round-fix ===== */
+</style>
+<style id="dialog-fix">
+/* ===== dialog-fix: hộp thoại/hướng dẫn luôn nằm gọn trong màn hình ===== */
+/* Trang thu nhỏ bằng body{zoom} (75% máy tính, 85% máy tính bảng/điện thoại rộng) làm hộp thoại
+   lệch và tràn ra ngoài. Hộp thoại được bù zoom ngược để về đúng tỉ lệ 1:1 với màn hình. */
+@media (min-width:992px){html body dialog{zoom:1.33333}}
+@media (min-width:576px) and (max-width:991px){html body dialog{zoom:1.17647}}
+html body dialog{
+  box-sizing:border-box;margin:auto;
+  max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  overflow-wrap:anywhere}
+/* Hướng dẫn thao tác */
+html body #dgHelp{
+  width:min(560px,calc(100vw - 24px))!important;
+  max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;
+  overflow:hidden!important;border-radius:16px!important}
+html body #dgHelp[open]{display:flex!important;flex-direction:column}
+html body #dgHelp .hg-in{
+  flex:1 1 auto;min-height:0;box-sizing:border-box;
+  max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:clamp(14px,4vw,20px)!important;font-size:clamp(13px,3.8vw,15px)!important}
+html body #dgHelp .hg-x{flex:none;max-width:none;min-height:0!important}
+/* Cửa sổ chào mừng */
+html body #wc-modal{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
+/* ===== /dialog-fix ===== */
+</style>
 </body>
 
 
