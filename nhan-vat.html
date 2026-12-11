@@ -738,7 +738,7 @@ html body #figGrid .fig .more:last-child{margin-bottom:0!important}
   html.wc-lock, html.wc-lock body { overflow: hidden; }
   .wc-hidden { display: none !important; }
 </style>
-<script>try{var _n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||null;var _rl=_n?_n.type==='reload':(performance.navigation&&performance.navigation.type===1);var _t=+sessionStorage.getItem('dauan_welcome')||0;if(_rl||Date.now()-_t>1800000)sessionStorage.removeItem('dauan_welcome');if(sessionStorage.getItem('dauan_welcome'))document.documentElement.classList.add('wc-skip')}catch(e){}</script>
+<script>try{if(localStorage.getItem('dauan_is_admin')!=='1'&&(localStorage.getItem('dauan_welcome_done')==='1'||sessionStorage.getItem('dauan_welcome')))document.documentElement.classList.add('wc-skip')}catch(e){}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
 <style id="pg-style">
@@ -899,9 +899,9 @@ html body .wc-close{width:30px!important;height:30px!important;top:8px!important
   var KEY = 'dauan_lang', SEEN = 'dauan_welcome', LIFE = 30 * 60 * 1000;
   var root = document.documentElement;
   var modal = document.getElementById('wc-modal'), veil = document.getElementById('wc-veil');
-  function stamp() { try { sessionStorage.setItem(SEEN, String(Date.now())); } catch (e) {} }
+  function stamp() { try { sessionStorage.setItem(SEEN, String(Date.now())); } catch (e) {} try { localStorage.setItem('dauan_welcome_done', '1'); } catch (e) {} }
   function fresh() {
-    try { var t = +sessionStorage.getItem(SEEN) || 0; return t > 0 && Date.now() - t < LIFE; } catch (e) { return false; }
+    try { if (localStorage.getItem('dauan_welcome_done') === '1' || localStorage.getItem('dauan_is_admin') === '1') return true; var t = +sessionStorage.getItem(SEEN) || 0; return t > 0 && Date.now() - t < LIFE; } catch (e) { return false; }
   }
   function isOpen() { return !modal.classList.contains('wc-hidden') && !root.classList.contains('wc-skip'); }
 
@@ -909,6 +909,8 @@ html body .wc-close{width:30px!important;height:30px!important;top:8px!important
   var flag = document.getElementById('wc-flag'), nameEl = document.getElementById('wc-name');
   var opts = Array.prototype.slice.call(list.querySelectorAll('.wc-opt'));
   var lang = 'vi';
+  var autoT = null;
+  function cancelAuto() { if (autoT) { clearTimeout(autoT); autoT = null; } }
   function readLang() { try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'vi'; } catch (e) { lang = 'vi'; } }
   readLang();
 
@@ -940,12 +942,15 @@ html body .wc-close{width:30px!important;height:30px!important;top:8px!important
     root.classList.add('wc-lock');
     try { localStorage.removeItem(SEEN); } catch (e) {}
     stamp();
+    /* tự đóng sau 3 giây nếu người dùng không chạm vào khung chào */
+    cancelAuto(); autoT = setTimeout(function () { autoT = null; if (isOpen()) close(); }, 3000);
   }
   function close() {
-    save();
+    cancelAuto(); save();
     modal.classList.add('wc-hidden'); veil.classList.add('wc-hidden');
     root.classList.remove('wc-lock');
   }
+  modal.addEventListener('pointerdown', cancelAuto); modal.addEventListener('keydown', cancelAuto);
   cur.addEventListener('click', function () { toggle(!box.classList.contains('open')); });
   opts.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-l')); }); });
   list.addEventListener('keydown', function (e) {
@@ -1784,7 +1789,7 @@ function ttsFrom(i){
     if(tok!==T.tok)return;
     if(T.i>=T.q.length){T.state='idle';ttsUI();return}
     ttsUI();
-    var u=new SpeechSynthesisUtterance(T.q[T.i]);u.lang=TX[T.lang].code;u.rate=T.rate;var v=ttsVoice();if(v)u.voice=v;
+    var u=new SpeechSynthesisUtterance(T.q[T.i]);u.lang=TX[T.lang].code;u.rate=T.rate;var v=ttsVoice();if(v)if(v)u.voice=v;
     u.onend=function(){if(tok!==T.tok)return;T.i++;next()};
     u.onerror=function(){if(tok!==T.tok)return;T.state='idle';ttsUI()};
     speechSynthesis.speak(u);
@@ -2016,6 +2021,9 @@ async function loadSession(){
   accNav();
   refreshSold();
 }
+/* Ghi nhớ tài khoản quản trị để màn hình chào luôn hiện sau mỗi lần tải trang */
+(function(){var o=loadSession;loadSession=async function(){var r=await o.apply(this,arguments);try{localStorage.setItem('dauan_is_admin',(ME&&ME.role==='admin')?'1':'0')}catch(e){}return r}})();
+try{sbc.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){try{localStorage.setItem('dauan_is_admin','0')}catch(e){}}})}catch(e){}
 var recEmail='';
 function showRec(show){document.getElementById('acctRec').hidden=!show;document.getElementById('acctIn').hidden=show;}
 document.getElementById('acctForgot').addEventListener('click',async function(){
@@ -2578,17 +2586,24 @@ window.VNSEA={apply:function(map){
   function vHalt(){V.tok++;if(vOK())try{speechSynthesis.cancel()}catch(e){}}
   function vSay(text,l,tok,done){
     var v=vVoice(l),q=vCut(text),i=0;
-    if(!v){done(false);return}
+    var started=false,fin=false;setTimeout(function(){if(!started&&!fin&&tok===V.tok){fin=true;try{speechSynthesis.cancel()}catch(e){}done(false)}},7000);
     (function next(){
       if(tok!==V.tok)return;
       if(i>=q.length){done(true);return}
-      var u=new SpeechSynthesisUtterance(q[i++]);u.lang=l==='en'?'en-US':'vi-VN';u.voice=v;u.rate=V.rate;
-      u.onend=function(){next()};
+      var u=new SpeechSynthesisUtterance(q[i++]);u.lang=l==='en'?'en-US':'vi-VN';if(v)u.voice=v;u.rate=V.rate;
+      u.onstart=function(){started=true};u.onend=function(){next()};
       u.onerror=function(e){if(tok!==V.tok)return;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;done(false)};
       speechSynthesis.speak(u);
     })();
   }
   if(vOK())speechSynthesis.getVoices();
+  /* --- Âm thanh trên điện thoại: mở khoá giọng đọc ở lần chạm đầu, giữ màn hình sáng khi đang phát, nạp lại giọng khi máy tải xong --- */
+  var UNL=false,WL=null;
+  function unlockSpeech(){if(UNL||!vOK())return;UNL=true;try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='vi-VN';speechSynthesis.speak(u)}catch(e){}}
+  function wlOn(){try{if(navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(function(s){WL=s;s.addEventListener('release',function(){WL=null})}).catch(function(){})}catch(e){}}
+  function wlOff(){try{if(WL){WL.release();WL=null}}catch(e){}}
+  try{if(vOK())speechSynthesis.addEventListener('voiceschanged',function(){speechSynthesis.getVoices()})}catch(e){}
+  document.addEventListener('visibilitychange',function(){if(document.hidden){try{if(S.playing)stop()}catch(e){}}});
   var map=null,ready=false,groups=[],segs=[];
   var $=function(id){return document.getElementById(id)};
   function L(){return (typeof curLang==='function'&&curLang()==='en')?'en':'vi'}
@@ -2785,7 +2800,7 @@ window.VNSEA={apply:function(map){
     renderPick();pinState();renderStory(true);renderCtl();renderSteps();pinText();camera(0,true);
     if(scroll){sec.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})}
   }
-  function stop(){if(S.timer){clearTimeout(S.timer);S.timer=null}vHalt();if(S.playing){S.playing=false;renderCtl()}}
+  function stop(){if(S.timer){clearTimeout(S.timer);S.timer=null}vHalt();wlOff();if(S.playing){S.playing=false;renderCtl()}}
   function sched(){
     var l=L(),s=steps()[S.i],tx0=tx(s,'s',l)||'',d=RM()?4500:Math.min(9500,Math.max(4600,2800+tx0.length*30));
     if(S.timer){clearTimeout(S.timer);S.timer=null}
@@ -2804,7 +2819,7 @@ window.VNSEA={apply:function(map){
         vSay(line,l,tok,function(ok){
           if(tok!==V.tok||!S.playing)return;
           if(ok){V.msg='';V.intro=false;wait(900)}
-          else{V.msg=l==='en'?'No English voice on this device, so the journey plays without sound.':'Máy chưa có giọng đọc tiếng Việt nên hành trình chạy không có tiếng. Hãy cài giọng tiếng Việt trong cài đặt hệ điều hành rồi tải lại trang.';renderStory(false);wait(d)}
+          else{V.msg=l==='en'?'No English voice on this device, so the journey plays without sound.':'Điện thoại chưa phát được giọng đọc tiếng Việt nên hành trình chạy không có tiếng. Hãy bật Chuyển văn bản thành giọng nói (Google) trong Cài đặt, tải gói tiếng Việt, tăng âm lượng phương tiện rồi thử lại.';renderStory(false);wait(d)}
         });
       },80);
     }else wait(d);
@@ -2812,7 +2827,7 @@ window.VNSEA={apply:function(map){
   function play(){
     if(S.playing){stop();return}
     if(S.i>=steps().length-1){go(0,{instant:true,noCam:true});camera(0,true)}
-    S.playing=true;V.intro=true;renderCtl();sched();
+    S.playing=true;V.intro=true;unlockSpeech();wlOn();renderCtl();sched();
   }
   sec.addEventListener('click',function(e){
     var p=e.target.closest('[data-jr-pick]');if(p){select(p.dataset.jrPick,false);return}
@@ -4371,10 +4386,20 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   var css=document.createElement('style');
   css.textContent=
-   '.dauan-hc body,.dauan-hc main,.dauan-hc section,.dauan-hc header,.dauan-hc footer,.dauan-hc div{background-color:#000!important;color:#fff!important}'+
-   '.dauan-hc a,.dauan-hc button,.dauan-hc label{color:#ffd400!important}'+
-   '.dauan-hc button,.dauan-hc input,.dauan-hc select,.dauan-hc textarea{background:#000!important;color:#ffd400!important;border:2px solid #ffd400!important}'+
-   '.dauan-hc *{border-color:#ffd400!important}'+
+   '.dauan-hc{color-scheme:dark}'+
+   '.dauan-hc *:where(:not(img,video,canvas,svg,iframe,audio,option):not(svg *):not(.maplibregl-map *)){background-color:#000!important;color:#fff!important;border-color:#ffd400!important;text-shadow:0 0 3px #000!important;-webkit-text-fill-color:#fff!important;background-clip:border-box!important}'+
+   '.dauan-hc *::before,.dauan-hc *::after{color:inherit!important;border-color:#ffd400!important;-webkit-text-fill-color:currentColor!important}'+
+   '.dauan-hc :where(h1,h2,h3,h4,h5,h6,p,small,li,td,th,label,span,strong,em,b,i){opacity:1!important}'+
+   '.dauan-hc :where(h1,h2,h3){color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}'+
+   '.dauan-hc a,.dauan-hc a *,.dauan-hc button,.dauan-hc button *,.dauan-hc [role=button],.dauan-hc [role=button] *{color:#ffd400!important;-webkit-text-fill-color:#ffd400!important}'+
+   '.dauan-hc button,.dauan-hc input,.dauan-hc select,.dauan-hc textarea,.dauan-hc [role=button]{background:#000!important;border:2px solid #ffd400!important}'+
+   '.dauan-hc input,.dauan-hc select,.dauan-hc textarea{color:#fff!important;-webkit-text-fill-color:#fff!important}'+
+   '.dauan-hc ::placeholder{color:#d0d0d0!important;-webkit-text-fill-color:#d0d0d0!important;opacity:1!important}'+
+   '.dauan-hc a{text-decoration:underline!important}'+
+   '.dauan-hc button svg,.dauan-hc a svg,.dauan-hc [role=button] svg{fill:currentColor!important;stroke:currentColor}'+
+   '.dauan-hc img,.dauan-hc video,.dauan-hc canvas{border:2px solid #ffd400;filter:none!important}'+
+   '.dauan-hc [aria-pressed=true],.dauan-hc [aria-pressed=true] *,.dauan-hc [aria-current],.dauan-hc [aria-current] *,.dauan-hc [aria-selected=true],.dauan-hc [aria-selected=true] *,.dauan-hc .on,.dauan-hc .on *,.dauan-hc .active,.dauan-hc .active *,.dauan-hc .cur,.dauan-hc .cur *{background-color:#ffd400!important;color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}'+
+   '.dauan-hc :focus-visible{outline:4px solid #00e5ff!important}'+
    '.dauan-sp body,.dauan-sp p,.dauan-sp li{line-height:1.9!important;letter-spacing:.03em!important;word-spacing:.08em!important}'+
    '.dauan-rm *,.dauan-rm *::before,.dauan-rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}'+
    'button,a,div,p,li,img{touch-action:manipulation}'+
@@ -4705,13 +4730,28 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   function startVoice(){
     var R=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!R){alert('Trình duyệt này chưa hỗ trợ điều khiển bằng giọng nói. Hãy dùng Chrome hoặc Edge.');S.voice=false;apply();return;}
-    rec=new R();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=false;
-    rec.onresult=function(ev){var _t=ev.results[ev.results.length-1][0].transcript;try{_t=window.dauanVoiceData.fix(_t)}catch(e){};if(window.dauanGrid&&window.dauanGrid.handle(_t))return;if(window.dauanTN&&window.dauanTN.handle(_t))return;if(window.dauanAcc&&window.dauanAcc._audWrappedRun&&window.dauanAcc.run(_t)===true)return;dispatchVoice(_t)};
+    rec=new R();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    /* Nghe hết CẢ CÂU rồi mới phân tích: gom mọi đoạn nhận được, chờ người nói dừng ~1,1 giây mới xử lý */
+    var vBase=0,vBusy=false;
+    function vFlush(doAbort){
+      clearTimeout(rec._vt);rec._vt=null;
+      var rs=rec._lastRes;if(!rs||vBusy)return;
+      var t='';for(var i=vBase;i<rs.length;i++)t+=' '+rs[i][0].transcript;
+      t=t.replace(/\s+/g,' ').trim();vBase=rs.length;vBusy=true;
+      if(doAbort){try{rec.abort()}catch(e){}}
+      if(!t)return;
+      try{t=window.dauanVoiceData.fix(t)}catch(e){}
+      if(window.dauanGrid&&window.dauanGrid.handle(t))return;
+      if(window.dauanTN&&window.dauanTN.handle(t))return;
+      if(window.dauanAcc&&window.dauanAcc._audWrappedRun&&window.dauanAcc.run(t)===true)return;
+      dispatchVoice(t);
+    }
+    rec.onresult=function(ev){if(vBusy)return;rec._lastRes=ev.results;clearTimeout(rec._vt);rec._vt=setTimeout(function(){vFlush(true)},1100)};
     rec.onerror=function(ev){if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){stopVoice();apply();refreshPanel();say('Chưa được cấp quyền dùng micro')}};
-    rec.onend=function(){if(S.voice){try{rec.start()}catch(e){}}};
+    rec.onend=function(){if(rec&&rec._vt)vFlush(false);vBusy=false;vBase=0;if(rec){rec._lastRes=null;clearTimeout(rec._vt);rec._vt=null}if(S.voice){try{rec.start()}catch(e){}}};
     try{rec.start()}catch(e){}
   }
-  function stopVoice(){S.voice=false;if(rec){try{rec.onend=null;rec.stop()}catch(e){}rec=null}}
+  function stopVoice(){S.voice=false;if(rec){try{clearTimeout(rec._vt);rec.onend=null;rec.stop()}catch(e){}rec=null}}
 
   function changeSize(d){S.size=Math.max(0,Math.min(SIZES.length-1,S.size+d));apply();refreshPanel()}
 
@@ -5016,7 +5056,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   }
 
   function openWelcomeGate(force){
-    if(!force&&ssGet(SEEN)==='1'&&lsGet(PKEY))return;
+    if(!force&&lsGet(PKEY))return;
     closeGate();
     var overlay=DOC.createElement('div');
     overlay.id='dauAnWelcomeGate';
@@ -6721,6 +6761,7 @@ window.dauanAI=(function(){
     el.style.left=((parseFloat(el.style.left)||0)+(vx-r2.left)/fx)+'px';
     el.style.top=((parseFloat(el.style.top)||0)+(vy-r2.top)/fy)+'px';
   }
+  function calib(el){var ol=el.style.left,ot=el.style.top;el.style.left='100px';el.style.top='100px';var r=el.getBoundingClientRect();var f=[(r.left/100)||1,(r.top/100)||1];el.style.left=ol;el.style.top=ot;return f}
   function quadBD(){var v=NaN;try{v=parseFloat(localStorage.getItem('dauan_quad_bd'))}catch(e){}return isFinite(v)&&v>=0?v:96}
   /* Xếp 4 nút thành MỘT CỘT liền nhau sát lề, cách nhau vừa đủ (không dính, không xa) */
   function arrangeQuad(side,all){
@@ -6830,16 +6871,45 @@ window.dauanAI=(function(){
       },true);
       el.addEventListener('pointerdown',function(e){
         if(locked||(e.target.closest&&e.target.closest('.mv-h')))return;
-        var sx=e.clientX,sy=e.clientY,moved=false,items=[];
-        document.querySelectorAll('[data-mv]').forEach(function(x){if(QUAD.indexOf(x.dataset.mv)<0||(x._mvLocked&&x._mvLocked()))return;items.push({el:x,ox:parseFloat(x.style.left)||0,oy:parseFloat(x.style.top)||0})});
-        function mv(ev){var dx=ev.clientX-sx,dy=ev.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;
-          items.forEach(function(it){var rc=it.el.getBoundingClientRect();it.el.style.left=clamp(it.ox+dx,0,Math.max(0,innerWidth-rc.width))+'px';it.el.style.top=clamp(it.oy+dy,0,Math.max(0,innerHeight-rc.height))+'px'})}
-        function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        var sx=e.clientX,sy=e.clientY,moved=false,items=null,pid=e.pointerId;
+        function begin(){
+          items=[];
+          document.querySelectorAll('[data-mv]').forEach(function(x){
+            if(QUAD.indexOf(x.dataset.mv)<0||(x._mvLocked&&x._mvLocked()))return;
+            if(getComputedStyle(x).display==='none')return;
+            var f=calib(x),r=x.getBoundingClientRect();
+            items.push({el:x,l:r.left,t:r.top,w:r.width,h:r.height,fx:f[0],fy:f[1]});
+          });
+        }
+        function mv(ev){
+          if(ev.pointerId!==pid)return;
+          var dx=ev.clientX-sx,dy=ev.clientY-sy;
+          if(!moved){
+            if(Math.hypot(dx,dy)<8)return;
+            moved=true;clearTimeout(lpT);begin();
+            try{el.setPointerCapture(pid)}catch(er){}
+          }
+          if(ev.cancelable)ev.preventDefault();
+          items.forEach(function(it){
+            var nl=clamp(it.l+dx,0,Math.max(0,innerWidth-it.w)),nt=clamp(it.t+dy,0,Math.max(0,innerHeight-it.h));
+            it.el.style.left=(nl/it.fx)+'px';it.el.style.top=(nt/it.fy)+'px';
+          });
+        }
+        function up(ev){
+          if(ev&&ev.pointerId!==pid)return;
+          document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+          try{el.releasePointerCapture(pid)}catch(er){}
           if(!moved)return;
-          var cx=0;items.forEach(function(it){var rc=it.el.getBoundingClientRect();cx+=rc.left+rc.width/2});cx/=(items.length||1);
+          var cx=0,mb=0;
+          items.forEach(function(it){var rc=it.el.getBoundingClientRect();cx+=rc.left+rc.width/2;mb=Math.max(mb,rc.bottom)});
+          cx/=(items.length||1);
           var toLeft=cx<innerWidth/2;
-          items.forEach(function(it){var rc=it.el.getBoundingClientRect();it.el.style.left=(toLeft?GM:Math.max(0,innerWidth-rc.width-GM))+'px';it.el.dataset.mvMoved='1';setTimeout(function(){it.el.dataset.mvMoved=''},0);if(it.el._mvPersist)it.el._mvPersist()});try{localStorage.setItem('dauan_quad_side',toLeft?'left':'right');var mb=0;items.forEach(function(it){mb=Math.max(mb,it.el.getBoundingClientRect().bottom)});localStorage.setItem('dauan_quad_bd',String(Math.max(8,Math.min(innerHeight-mb,innerHeight-160))))}catch(e){}arrangeQuad(toLeft?'left':'right')}
-        document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+          try{localStorage.setItem('dauan_quad_side',toLeft?'left':'right');localStorage.setItem('dauan_quad_bd',String(Math.max(8,Math.min(innerHeight-mb,innerHeight-160))))}catch(er){}
+          items.forEach(function(it){it.el.dataset.mvMoved='1';setTimeout(function(){it.el.dataset.mvMoved=''},0)});
+          arrangeQuad(toLeft?'left':'right');
+        }
+        document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
       });
     }
   }
@@ -6862,7 +6932,7 @@ window.dauanAI=(function(){
   var MOB_MAX=600,mobTaps=0,mobT=null;
   function isMob(){return window.innerWidth<=MOB_MAX||(window.innerWidth<=900&&!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))}
   function quadEls(){return ['access','audience','tnmic','badge'].map(function(k){return document.querySelector('[data-mv="'+k+'"]')}).filter(Boolean)}
-  function quadShown(){try{return localStorage.getItem('dauan_quad_on')==='1'}catch(e){return false}}
+  function quadShown(){try{return localStorage.getItem('dauan_quad_on')!=='0'}catch(e){return true}}
   function setQuadVisible(on){
     var els=quadEls();
     try{localStorage.setItem('dauan_quad_on',on?'1':'0')}catch(e){}
@@ -6886,7 +6956,7 @@ window.dauanAI=(function(){
     if(lpFired){lpFired=false;e.stopImmediatePropagation();e.preventDefault()}
   },true);
   document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('#dauanAccBtn')&&isMob())e.preventDefault()},true);
-  setTimeout(function(){if(isMob()){var on=false;try{on=localStorage.getItem('dauan_quad_on')==='1'}catch(e){}setQuadVisible(on)}},1000);
+  setTimeout(function(){if(isMob()){var on=true;try{on=localStorage.getItem('dauan_quad_on')!=='0'}catch(e){}setQuadVisible(on)}},1000);
   window.addEventListener('load',queue);
   queue();
 })();
@@ -7090,28 +7160,39 @@ window.dauanVoiceData=(function(){
   dlg.innerHTML='<div class="hg-in">'+
     '<h3 id="dgHelpT">Hướng dẫn thao tác</h3>'+
     '<h4>Trợ năng và nhóm nút</h4><ul>'+
-      '<li>Kéo một trong 4 nút (Huy hiệu, Đối tượng, micro, trợ năng) để di chuyển cả nhóm sang lề trái hoặc phải.</li>'+
+      '<li>4 nút (Huy hiệu, Đối tượng, micro, trợ năng) xếp thành một cột sát nhau ở lề màn hình. Kéo một nút bất kỳ để chuyển cả nhóm sang lề trái hoặc phải, vị trí được nhớ cho lần sau.</li>'+
       '<li><b>Nhấn đúp</b> vào nút để ghim (nút đứng yên). Nhấn đúp lần nữa để bỏ ghim.</li>'+
-      '<li>Bật "✎ Sửa trang" để hiện 📌 (ghim) và ⤡ (đổi kích thước) trên từng nút.</li>'+
+      '<li>Bảng trợ năng có cỡ chữ, tương phản cao, giãn dòng, giảm chuyển động và đọc to nội dung.</li>'+
+      '<li class="hg-admin" hidden><b>Dành cho quản trị:</b> bật "✎ Sửa trang" để hiện 📌 (ghim) và ⤡ (đổi kích thước) trên từng nút.</li>'+
     '</ul>'+
     '<h4>Trên điện thoại</h4><ul>'+
-      '<li><b>Giữ nút trợ năng 3 giây</b> để hiện 4 nút thành một cột, hoặc ẩn lại vào trong nút trợ năng.</li>'+
+      '<li>4 nút hiện sẵn khi mở trang. <b>Giữ nút trợ năng 3 giây</b> để ẩn 3 nút còn lại vào trong nút trợ năng, giữ 3 giây lần nữa để hiện lại.</li>'+
       '<li>Nhấn ngắn vào nút trợ năng để mở bảng trợ năng.</li>'+
+    '</ul>'+
+    '<h4>Chọn đối tượng sử dụng</h4><ul>'+
+      '<li>Bảng chọn đối tượng chỉ hiện ở lần đầu dùng trên máy. Muốn đổi, bấm nút <b>Đối tượng</b> hoặc nói <b>"chọn lại đối tượng"</b>.</li>'+
+      '<li>Màn hình chào tự đóng sau 3 giây. Chạm vào khung chào để giữ lại, rồi bấm <b>Bắt đầu khám phá</b>.</li>'+
+    '</ul>'+
+    '<h4>Hành trình trận chiến và nhân vật</h4><ul>'+
+      '<li>Bấm <b>Phát</b> để chạy hành trình, nút <b>Thuyết minh</b> để bật hoặc tắt giọng đọc. Trên điện thoại hãy bật âm lượng phương tiện.</li>'+
     '</ul>'+
     '<h4>Điều khiển bằng giọng nói</h4><ul>'+
       '<li>Bật micro trong bảng trợ năng. Các ô nội dung trên trang được đánh số tự động.</li>'+
+      '<li>Hãy nói trọn cả câu rồi dừng khoảng 1 giây, trang nghe hết câu rồi mới thực hiện.</li>'+
       '<li>Nói <b>"hiện số"</b> để xem số, <b>"ẩn số"</b> để tắt số.</li>'+
       '<li>Nói <b>"phải", "trái", "lên", "xuống"</b> để chuyển ô được chọn.</li>'+
       '<li>Nói <b>"số 5"</b> hoặc <b>"chọn năm"</b> để vào ô đánh số 5. Ô là nút sẽ được thực hiện ngay.</li>'+
       '<li>Nói <b>"bấm"</b> để thực hiện ô đang được chọn, <b>"quay lại"</b> để ra khỏi ô con.</li>'+
       '<li>Nói <b>"tắt chia ô"</b> hoặc <b>"bật chia ô"</b> để tắt hoặc bật chế độ chia ô.</li>'+
+      '<li>Nói <b>"tắt micro"</b> để dừng nghe.</li>'+
     '</ul>'+
     '<button type="button" class="hg-x" id="dgHelpX">Đã hiểu</button>'+
   '</div>';
   document.body.appendChild(dlg);
   var btn=document.createElement('button');btn.id='dgHelpBtn';btn.type='button';btn.title='Hướng dẫn thao tác';btn.setAttribute('aria-label','Hướng dẫn thao tác');btn.textContent='?';
   var lb=document.getElementById('langBtn');if(lb&&lb.parentNode){btn.className='icon-btn';lb.parentNode.insertBefore(btn,lb)}else{btn.classList.add('dg-fixed');document.body.appendChild(btn)}
-  function open(){if(!dlg.open)dlg.showModal()}
+  function isAdm(){try{var u=window.DAUAN_USER&&window.DAUAN_USER();return !!(u&&u.role==='admin')}catch(e){return false}}
+  function open(){[].forEach.call(dlg.querySelectorAll('.hg-admin'),function(x){x.hidden=!isAdm()});if(!dlg.open)dlg.showModal()}
   btn.addEventListener('click',open);
   dlg.querySelector('#dgHelpX').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
@@ -7414,6 +7495,55 @@ html body #dgHelp .hg-x{flex:none;max-width:none;min-height:0!important}
 /* Cửa sổ chào mừng */
 html body #wc-modal{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
 /* ===== /dialog-fix ===== */
+</style>
+<style id="footer-contact-phone">
+/* Chỉ điện thoại: phần LIÊN HỆ - chữ thông tin bằng cỡ chữ tiêu đề, thụt sang trái để lấp chỗ trống, một dòng chứa được nhiều chữ hơn */
+@media (max-width:860px){
+  html body footer.footer .fgrid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;column-gap:6px!important}
+  html body footer.footer .fgrid>.fcol:nth-child(3)>h5,
+  html body footer.footer .fct li .ft,
+  html body footer.footer .fct li .ft a,
+  html body footer.footer .fct li .fnw{font-size:.62rem!important;line-height:1.35!important;letter-spacing:0!important}
+  html body footer.footer .fgrid>.fcol:nth-child(3)>h5{letter-spacing:.04em!important;text-align:left!important;justify-self:start!important;left:-34px!important;margin-left:0!important}
+  html body footer.footer .fgrid>.fcol:nth-child(3)>ul{left:-34px!important;margin-left:0!important;width:calc(100% + 30px)!important;max-width:none!important;justify-self:start!important}
+  html body footer.footer .fct li{gap:4px!important;margin-bottom:3px!important;align-items:flex-start!important}
+  html body footer.footer .fct .fi{flex:0 0 16px!important;width:16px!important;height:16px!important;font-size:.46rem!important;margin-top:1px!important}
+  html body footer.footer .fct li .ft{padding-top:0!important;text-align:left!important;text-align-last:left!important;word-break:normal!important;overflow-wrap:anywhere!important}
+  html body footer.footer .fct li .ft a{word-break:normal!important;overflow-wrap:anywhere!important}
+  html body footer.footer .fgrid>.fcol:nth-child(3)>form{left:-34px!important;width:calc(100% + 30px)!important;max-width:none!important}
+}
+</style>
+<style id="wc-phone">
+/* Chỉ điện thoại: màn hình chào nhỏ gọn hơn */
+@media (max-width:860px){
+  html body #wc-veil:not([hidden]){padding:10px!important}
+  html body #wc-modal{width:min(84vw,320px)!important;max-width:320px!important;border-radius:14px!important}
+  html body .wc-hero{max-height:30vh!important;padding:12px 10px!important}
+  html body .wc-kicker{font-size:clamp(7px,1.9vw,8.5px)!important;letter-spacing:.14em!important}
+  html body .wc-city{font-size:clamp(15px,4.6vw,21px)!important}
+  html body .wc-sub{font-size:clamp(7px,1.9vw,8.5px)!important;letter-spacing:.08em!important}
+  html body .wc-script{font-size:clamp(16px,4.8vw,23px)!important}
+  html body .wc-banner{font-size:clamp(8px,2.1vw,9.5px)!important;padding:6px 10px!important;letter-spacing:.04em!important}
+  html body .wc-small{font-size:clamp(7px,1.8vw,8.5px)!important;letter-spacing:.06em!important}
+  html body .wc-body{padding:10px 12px 12px!important}
+  html body .wc-label{font-size:11px!important;margin:0 0 5px!important}
+  html body .wc-cur{font-size:12px!important;padding:7px 10px!important}
+  html body .wc-flag{transform:scale(.8);transform-origin:left center}
+  html body .wc-cta{font-size:clamp(12px,3.2vw,13.5px)!important;padding:9px 10px!important;margin-top:8px!important}
+  html body .wc-close{width:26px!important;height:26px!important;font-size:18px!important;top:6px!important;right:6px!important}
+}
+</style>
+<style id="footer-brand-left">
+/* Máy tính: khối thông tin thương hiệu ở chân trang cách lề trái đúng 1 cm (khung chứa đã chừa 1 cm, bỏ phần dịch trái cũ) */
+@media (min-width:992px){
+  html body footer.footer .fgrid>.fbrand{left:0!important;margin-left:0!important;width:calc(100% - 38px)!important;max-width:calc(100% - 38px)!important;box-sizing:border-box}
+}
+</style>
+<style id="quad-fix">
+/* 4 nút nổi: kéo mượt trên điện thoại, chữ không xuống dòng, không giãn cách khi sang lề phải */
+[data-mv="badge"],[data-mv="audience"],[data-mv="tnmic"],[data-mv="access"]{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}
+html body #dauanBadgeBtn,html body #dauAnAudBadge{white-space:nowrap!important;width:max-content!important;max-width:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;box-sizing:border-box!important;line-height:1.2!important}
+html body #dauanBadgeBtn[style*="display: none"],html body #dauanBadgeBtn[style*="display:none"],html body #dauAnAudBadge[style*="display: none"],html body #dauAnAudBadge[style*="display:none"]{display:none!important}
 </style>
 </body>
 
