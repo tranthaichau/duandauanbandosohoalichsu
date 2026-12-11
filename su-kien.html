@@ -920,17 +920,25 @@ img,video,iframe{height:auto}
 }
 </style>
 <style id="gate-layout">
-#dauAnWelcomeGate{align-items:center!important;justify-content:center!important;padding:12px!important}
-#dauAnWelcomeGate>div{width:min(92vw,560px)!important;max-height:90vh!important;padding:16px 16px 14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;text-align:center!important;margin:auto!important;box-sizing:border-box!important}
-#dauAnWelcomeGate h2{font-size:clamp(14px,3.1vw,18px)!important;line-height:1.3!important;margin:0!important;padding:0 30px!important}
-#dauAnWelcomeGate p{font-size:clamp(10.5px,2.4vw,12px)!important;line-height:1.45!important;margin:0!important;text-align:center!important}
-#dauAnWelcomeGate>div>*{margin:0!important}
-#dauAnWelcomeGate button{font-size:clamp(10.5px,2.4vw,12.5px)!important;position:relative!important}
-#dauAnWelcomeGate [style*="space-between"]{justify-content:center!important;position:relative!important;margin-top:4px!important}
-#dauAnWelcomeGate>div>div{padding:8px 10px!important;text-align:center!important}
-#dauAnWelcomeGate>div>div h3,#dauAnWelcomeGate>div>div strong{font-size:clamp(11px,2.7vw,13px)!important;margin:0 0 3px!important;text-align:center!important}
-#dauAnWelcomeGate>div>div p{font-size:clamp(10px,2.3vw,11.5px)!important;text-align:center!important}
-#dauAnWelcomeGate .dg-gx{width:30px!important;height:30px!important;line-height:28px!important;font-size:14px!important;top:8px!important;right:8px!important}
+#dauAnWelcomeGate{align-items:center;justify-content:center;padding:10px;box-sizing:border-box;overflow:hidden}
+#dauAnWelcomeGate .dg-card{width:min(94vw,560px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box;margin:auto;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;background:#0f172a;color:#f8fafc;border:2px solid #38bdf8;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative}
+#dauAnWelcomeGate .dg-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:0 -14px;padding:10px 12px 8px 14px;background:#0f172a;border-bottom:1px solid rgba(230,192,103,.35);cursor:move;touch-action:none}
+#dauAnWelcomeGate #dauAnGateTitle{flex:1;margin:0;padding:0 0 0 34px;font:600 clamp(13px,3.2vw,17px)/1.35 Georgia,"Times New Roman",Times,serif;text-transform:uppercase;letter-spacing:.06em;color:#e6c067;text-align:center}
+#dauAnWelcomeGate .dg-gx{flex:0 0 34px;width:34px;height:34px;margin:0;padding:0;border-radius:50%;border:1px solid #38bdf8;background:#0f172a;color:#f8fafc;font-size:16px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#dauAnWelcomeGate .dg-gx:hover,#dauAnWelcomeGate .dg-gx:focus-visible{background:#0c4a6e}
+#dauAnWelcomeGate .dg-sub{margin:0;font-size:13px;line-height:1.4;color:#cbd5e1;text-align:center}
+#dauAnWelcomeGate .dg-status{margin:0;padding:7px 10px;border-radius:8px;background:#1e293b;border-left:4px solid #38bdf8;font-size:12.5px;line-height:1.4;color:#e2e8f0}
+#dauAnWelcomeGate .dg-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:min-content!important;align-content:start!important;gap:8px!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+#dauAnWelcomeGate .dg-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0;padding:9px 12px;border-radius:12px;border:2px solid #334155;background:#1e293b;color:#fff;cursor:pointer;text-align:left}
+#dauAnWelcomeGate .dg-opt:hover,#dauAnWelcomeGate .dg-opt:focus{border-color:#facc15}
+#dauAnWelcomeGate .dg-name{font-size:14.5px;font-weight:700;line-height:1.3;color:#fde047}
+#dauAnWelcomeGate .dg-desc{font-size:12px;line-height:1.35;color:#cbd5e1}
+#dauAnWelcomeGate .dg-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0}
+#dauAnWelcomeGate .dg-btn{margin:0;padding:8px 14px;border-radius:10px;border:2px solid;font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;color:#fff}
+#dauAnWelcomeGate .dg-voice{border-color:#22c55e;background:#14532d}
+#dauAnWelcomeGate .dg-again{border-color:#38bdf8;background:#0c4a6e}
+#dauAnWelcomeGate .dg-skip{border-color:#64748b;background:#1e293b;color:#e2e8f0;font-weight:500}
+@media(max-width:400px){#dauAnWelcomeGate .dg-grid{grid-template-columns:1fr!important}#dauAnWelcomeGate .dg-card{padding:0 10px 10px}#dauAnWelcomeGate .dg-head{margin:0 -10px;padding:8px 8px 6px 10px}}
 </style>
 <style id="acc-typo">
 html body #dauanAcc>div>div:first-child{display:grid!important;grid-template-columns:40px 1fr 40px!important;align-items:center!important;gap:6px}
@@ -940,13 +948,6 @@ html body #dauanAcc .ac-row{justify-content:center!important;gap:8px!important}
 html body #dauanAcc .ac-row button{font-size:.9rem!important;padding:6px 12px!important}
 html body #dauanAcc .ck{font-size:.9rem!important;line-height:1.4!important;font-weight:600!important}
 html body #dauanAcc [data-x]{font-size:1rem!important}
-</style>
-<style id="gate-title">
-html body #dauAnGateTitle{text-transform:uppercase!important;font-weight:800!important;font-size:clamp(14px,3.3vw,19px)!important;line-height:1.35!important;letter-spacing:.02em!important;text-align:center!important;padding:0 28px!important;margin:0!important}
-</style>
-<style id="gate-title-elegant">
-html body #dauAnGateTitle{font-family:Georgia,"Times New Roman",Times,serif!important;text-transform:uppercase!important;font-weight:600!important;font-size:clamp(13.5px,3.2vw,18px)!important;line-height:1.4!important;letter-spacing:.09em!important;color:#e6c067!important;text-align:center!important;padding:0 30px 12px!important;margin:0!important;position:relative!important;text-shadow:0 1px 0 rgba(0,0,0,.35)!important;word-spacing:.06em!important}
-html body #dauAnGateTitle::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:1px;background:#e6c067;opacity:.8}
 </style>
 <style id="mobile-no-overflow">
 /* Điện thoại / máy tính bảng: trang vừa khung hiển thị, không kéo lướt ngang */
@@ -981,8 +982,56 @@ html body .wc-close{width:30px!important;height:30px!important;top:8px!important
 }
 </style>
 <style id="edit-above-overlay">
-.ed-bar{z-index:2147483500!important}
-#ed-panel{z-index:2147483500!important}
+.ed-bar{z-index:2147483647!important}
+#ed-panel{z-index:2147483647!important}
+</style>
+<style id="acct-compact">
+/* ===== Hộp "Tài khoản Dấu Ấn": gọn, cỡ chữ và kích thước co giãn theo màn hình ===== */
+html body #acctDlg{width:min(calc(100vw - 24px),clamp(300px,34vw,380px))!important;max-width:none!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;border-radius:14px!important;overflow:auto!important;font-size:clamp(.8rem,.76rem + .25vw,.9rem)!important;line-height:1.35!important}
+html body #acctDlg .ad-in{padding:clamp(12px,2.6vw,18px) clamp(12px,2.8vw,18px) clamp(12px,2.4vw,16px)!important}
+html body #acctDlg h3{font-size:clamp(.92rem,.84rem + .55vw,1.1rem)!important;line-height:1.25!important;letter-spacing:.02em!important;margin:0 0 10px!important;padding:0 30px!important;text-align:center!important}
+html body #acctDlg .ad-x{position:absolute!important;top:8px!important;right:8px!important;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;font-size:1.15rem!important;line-height:1!important}
+html body #acctDlg button{font-size:clamp(.76rem,.72rem + .22vw,.86rem)!important;min-height:32px!important;padding:5px 11px!important;border-radius:8px!important;line-height:1.25!important;white-space:nowrap}
+html body #acctDlg input{font-size:clamp(.82rem,.78rem + .25vw,.92rem)!important;padding:8px 10px!important;border-radius:8px!important}
+@media(pointer:coarse){html body #acctDlg input{font-size:16px!important}}
+html body #acctDlg form{gap:8px!important}
+/* danh sách tài khoản */
+html body #acctDlg #acctList{gap:6px!important;margin:0 0 8px!important}
+html body #acctDlg #acctList>div{padding:6px 8px!important;gap:6px!important;flex-wrap:wrap!important;border-radius:8px!important}
+html body #acctDlg #acctList>div>span:first-child{font-size:clamp(.74rem,.7rem + .2vw,.82rem)!important;flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
+html body #acctDlg #acctList small{font-size:.9em!important;color:var(--muted)}
+html body #acctDlg #acctList>div>span:last-child{flex:0 0 auto;gap:5px!important}
+html body #acctDlg #acctList button{min-height:28px!important;padding:3px 9px!important;font-size:clamp(.7rem,.68rem + .18vw,.78rem)!important}
+/* nhóm nút chức năng: xếp hàng gọn, tự xuống dòng */
+html body #acctDlg #acctOut:not([hidden]){display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}
+html body #acctDlg #acctOut>#acctList{flex:1 1 100%}
+html body #acctDlg #acctOut>:is(button,a){margin:0!important}
+html body #acctDlg #acctManage{min-height:32px!important;padding:5px 11px!important;border-radius:8px!important;font-size:clamp(.76rem,.72rem + .22vw,.86rem)!important;gap:5px!important;white-space:nowrap}
+html body #acctDlg #acctDelete{margin:0!important}
+/* tab, liên kết phụ, thông báo */
+html body #acctDlg #acctIn>div:first-child{gap:6px!important;margin-bottom:8px!important}
+html body #acctDlg #acctIn>div:first-child button{flex:1}
+html body #acctDlg #acctForgot,html body #acctDlg #acctBack,html body #acctDlg #recBack{padding:4px 0!important;min-height:0!important;font-size:.8rem!important}
+html body #acctDlg #acctGuest{margin-top:8px!important;width:100%;white-space:normal}
+html body #acctDlg #acctMsg,html body #acctDlg #recMsg,html body #acctDlg #rgErr{font-size:.78rem!important;margin:6px 0 0!important}
+/* màn hình rất hẹp / nằm ngang thấp */
+@media(max-width:340px){html body #acctDlg #acctOut>:is(button,a){flex:1 1 100%;justify-content:center}}
+@media(orientation:landscape) and (max-height:480px){html body #acctDlg .ad-in{padding:10px 14px!important}html body #acctDlg h3{margin-bottom:6px!important}}
+</style>
+<style id="dlg-half">
+/* Khung chi tiết (xem chi tiết / tiểu sử / tìm hiểu chi tiết) trên máy tính: rộng 1/2 màn hình, luôn nằm giữa.
+   Hộp thoại đã được bù zoom về 1:1 (xem #dialog-fix) nên 50vw = đúng một nửa chiều rộng màn hình. */
+@media (min-width:992px){
+  html body dialog#dlg{width:50vw!important;min-width:min(640px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;margin:auto!important}
+}
+</style>
+<style id="dlg-size70">
+/* Khung chi tiết (xem chi tiết / tiểu sử / tìm hiểu chi tiết) trên máy tính: toàn bộ chữ, nút, khoảng cách = 70% so với trước.
+   Dùng zoom để mọi phần (tiêu đề, nội dung, nút nghe, nút đóng, lề) co đều theo cùng một tỉ lệ. */
+@media (min-width:992px){
+  html body dialog#dlg .dlg-in{zoom:.7!important}
+  html body dialog#dlg .dlg-x{zoom:.7!important}
+}
 </style>
 </head>
 <body>
@@ -1064,8 +1113,8 @@ html body .wc-close{width:30px!important;height:30px!important;top:8px!important
     root.classList.add('wc-lock');
     try { localStorage.removeItem(SEEN); } catch (e) {}
     stamp();
-    /* tự đóng sau 3 giây nếu người dùng không chạm vào khung chào */
-    cancelAuto(); autoT = setTimeout(function () { autoT = null; if (isOpen()) close(); }, 3000);
+    /* tự đóng sau 10 giây nếu người dùng không chạm vào khung chào */
+    cancelAuto(); autoT = setTimeout(function () { autoT = null; if (isOpen()) close(); }, 10000);
   }
   function close() {
     cancelAuto(); save();
@@ -1230,7 +1279,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')c()});})();
     <div id="acctList" style="display:grid;gap:8px;margin:0 0 12px"></div>
     <button type="button" id="acctAddNew" class="acc-btn" style="background:#fff;color:var(--red);border-color:var(--red);margin-bottom:8px" data-cms="t040">+ Thêm tài khoản</button>
     <p id="acctWho" hidden></p>
-    <a id="acctManage" href="tai-khoan.html" hidden style="display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:10px;background:#fff;color:var(--red);border:1px solid var(--red);font-weight:700;text-decoration:none;margin-bottom:8px"><i class="fas fa-user-gear"></i> Quản lý tài khoản</a>
+    <a id="acctManage" href="tai-khoan.html" hidden style="display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:10px;background:#fff;color:var(--red);border:1px solid var(--red);font-weight:700;text-decoration:none;margin-bottom:8px"><i class="fas fa-user-gear"></i> Quản trị tài khoản</a>
     <button type="button" id="acctLogout" class="acc-btn" data-cms="t041">Đăng xuất</button>
     <button type="button" id="acctDelete" class="acc-btn" style="background:#fff;color:#a33;border-color:#a33;margin-top:8px" data-cms="t042">Xóa tài khoản</button>
   </div>
@@ -1725,16 +1774,18 @@ function renderAccList(){
     return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:'+(on?'#fff':'transparent')+'">'+
       '<span style="font-size:.875rem"><b>'+aesc(x.name)+'</b>'+(on?' (đang dùng)':'')+'<br><small>'+aesc(x.email||'Khách')+' · '+aesc((ROLES[x.role]||{label:x.role}).label)+'</small></span>'+
       '<span style="display:flex;gap:6px">'+(on?'':'<button type="button" data-acc-switch="'+aesc(x.slot)+'" style="min-height:34px;padding:4px 10px">Chuyển</button>')+
-      '<button type="button" data-acc-out="'+aesc(x.slot)+'" style="min-height:34px;padding:4px 10px;color:#a33">Đăng xuất</button></span></div>';
+      (x.role==='admin'?'<a href="tai-khoan.html" data-acc-admin="'+aesc(x.slot)+'" style="display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-weight:700;text-decoration:none">Quản trị</a>':'')+'<button type="button" data-acc-out="'+aesc(x.slot)+'" style="min-height:34px;padding:4px 10px;color:#a33">Đăng xuất</button></span></div>';
   }).join('');
 }
 document.getElementById('acctList').addEventListener('click',async function(e){
+  var ad=e.target.closest('[data-acc-admin]');if(ad){try{localStorage.setItem(ACC_ACTIVE_KEY,ad.dataset.accAdmin)}catch(_){}return}
   var s=e.target.closest('[data-acc-switch]'),o=e.target.closest('[data-acc-out]');
   if(s){await accSwitch(s.dataset.accSwitch);acctDlg.close();return}
   if(o){await accSignOutSlot(o.dataset.accOut)}
 });
 document.getElementById('acctAddNew').addEventListener('click',function(){acctAdding=true;accMode('login');accRenderDlg()});
 document.getElementById('acctBack').addEventListener('click',function(){acctAdding=false;accRenderDlg()});
+document.getElementById('acctManage').addEventListener('click',function(){if(ME.role==='admin')return;var a=accList().filter(function(x){return x.role==='admin'})[0];if(a){try{localStorage.setItem(ACC_ACTIVE_KEY,a.slot)}catch(_){}}});
 var ROLES={admin:{label:'Quản trị viên',level:1,icon:'fa-user-shield'},student:{label:'Sinh viên',level:2,icon:'fa-user-graduate'},citizen:{label:'Người dân',level:3,icon:'fa-user'},guest:{label:'Khách',level:0,icon:'fa-user'}};
 var GUEST={id:'guest',name:'Khách',email:'Chế độ khách',role:'guest'};
 var ME=GUEST,TK_CACHE=[],SOLD={},AUTH_MODE='login';
@@ -1765,7 +1816,7 @@ function accMode(m){
 }
 function accRenderDlg(){
   var out=ME.id!=='guest';
-  var showOut=out&&!acctAdding;document.getElementById('acctOut').hidden=!showOut;document.getElementById('acctManage').hidden=!(ME.role==='admin');document.getElementById('acctIn').hidden=showOut;document.getElementById('acctBack').hidden=!acctAdding;renderAccList();
+  var showOut=out&&!acctAdding;document.getElementById('acctOut').hidden=!showOut;document.getElementById('acctManage').hidden=!(ME.role==='admin'||accList().some(function(x){return x.role==='admin'}));document.getElementById('acctIn').hidden=showOut;document.getElementById('acctBack').hidden=!acctAdding;renderAccList();
   if(out)document.getElementById('acctWho').textContent=ME.name+' · '+ROLES[ME.role].label+' · '+ME.email;
 }
 acctBtn.addEventListener('click',function(){accRenderDlg();accMode('login');acctDlg.showModal()});
@@ -2427,7 +2478,7 @@ evRender();
 </script>
 <script>
 /* Dịch giao diện: thay chữ tĩnh theo bảng I18N; giữ lại bản tiếng Việt để quay lại */
-var I18N={"en": {"© 2026 - Bản đồ số lịch sử TP. Hồ Chí Minh. Đây là dự án của đội thi \"Tâm trong - Trí sáng\" tham gia cuộc thi": "© 2026 - Ho Chi Minh City Historical Digital Map. Academic, non-commercial project.", "\"Tầm nhìn xuyên thế kỷ\" lần thứ XIII - năm 2026. Nội dung thuộc quyền của các tác giả và đơn vị cung cấp tư liệu.": "Content belongs to its authors and the providers of the materials.", "BẢN ĐỒ SỐ LỊCH SỬ TP. HỒ CHÍ MINH": "HO CHI MINH CITY HISTORICAL DIGITAL MAP", "Trang chủ": "Home", "Bản đồ khám phá": "Explore map", "Địa danh lịch sử": "Historical places", "Nhân vật lịch sử": "Historical figures", "Trận chiến lịch sử": "Historical battles", "Sự kiện và Vé": "Events & Tickets", "Đăng ký": "Sign up", "Đăng nhập": "Log in", "Khám phá những dấu ấn lịch sử - Kết nối quá khứ với hiện tại": "Discover historical landmarks - Connecting the past with the present", "Khám phá ngay": "Explore now", "Giới thiệu dự án": "About the project", "Tổng quan": "Overview", "Nền tảng số hóa thông tin lịch sử, văn hóa và các địa danh tiêu biểu của TP. Hồ Chí Minh, đưa tư liệu rải rác về một nơi dễ tra cứu.": "A digital platform bringing historical and cultural information and notable places of Ho Chi Minh City together in one easy-to-search place.", "Mục tiêu": "Goals", "Số hóa, hệ thống hóa và kết nối dữ liệu lịch sử với bản đồ địa lý, giúp người dùng dễ dàng tiếp cận thông tin ở bất cứ đâu.": "Digitize, systematize and connect historical data with geographic maps, so users can access information anywhere.", "Ý nghĩa": "Significance", "Góp phần bảo tồn giá trị lịch sử, lan tỏa kiến thức văn hóa và nâng cao nhận thức của cộng đồng, đặc biệt là thế hệ trẻ.": "Contributing to the preservation of historical values, spreading cultural knowledge and raising community awareness, especially among young people.", "Khám phá địa danh lịch sử": "Explore historical places", "Các địa danh thuộc TP. Hồ Chí Minh hiện nay, gồm khu vực TP. Hồ Chí Minh và các khu vực Bình Dương, Bà Rịa - Vũng Tàu trước sáp nhập.": "Current Ho Chi Minh City places, including areas of the former Bình Dương and Bà Rịa - Vũng Tàu provinces before merger.", "Tất cả": "All", "TP. Hồ Chí Minh (cũ)": "Ho Chi Minh City (former)", "Bình Dương (cũ)": "Bình Dương (former)", "Bà Rịa - Vũng Tàu (cũ)": "Bà Rịa - Vũng Tàu (former)", "Không tìm thấy địa danh phù hợp.": "No matching places found.", "Khám phá lịch sử qua bản đồ số": "Explore history on the digital map", "Không chỉ đọc về lịch sử, bạn có thể trực tiếp khám phá những dấu ấn lịch sử trên bản đồ TP. Hồ Chí Minh. Mỗi địa điểm, tuyến đường và khu vực đều lưu giữ những câu chuyện riêng.": "Don't just read about history - explore its landmarks directly on the Ho Chi Minh City map. Every place, street and area holds its own stories.", "Mở bản đồ khám phá": "Open the explore map", "Bản đồ nền © OpenStreetMap contributors. Bấm vào một điểm để mở trên bản đồ khám phá; vị trí ghim của một số điểm là gần đúng, xem chi tiết trên bản đồ tương tác.": "Base map © OpenStreetMap contributors. Click a point to open it on the explore map; the pins of some points are approximate, see details on the interactive map.", "Lịch sử không chỉ nằm trong quá khứ": "History is not only in the past", "Mỗi con đường, mỗi địa danh và mỗi con người đều góp phần tạo nên bản sắc của một vùng đất. Hãy cùng khám phá, lưu giữ và lan tỏa những giá trị lịch sử của TP. Hồ Chí Minh đến các thế hệ hôm nay và mai sau.": "Every street, place and person contributes to the identity of a land. Let's explore, preserve and spread the historical values of Ho Chi Minh City to today's and future generations.", "Bắt đầu hành trình khám phá": "Start your journey of discovery", "Bản đồ số lịch sử TP. Hồ Chí Minh": "Ho Chi Minh City Historical Digital Map", "Bản đồ số lịch sử TP. Hồ Chí Minh là nền tảng số hóa, lưu trữ và giúp mọi người khám phá các giá trị lịch sử, văn hóa của TP. Hồ Chí Minh qua nội dung số và bản đồ tương tác.": "The Ho Chi Minh City Historical Digital Map is a platform that digitizes, archives and helps people explore the historical and cultural values of Ho Chi Minh City through digital content and an interactive map.", "Kết nối với chúng tôi": "Connect with us", "Zalo": "Zalo", "Điều hướng": "Navigation", "Liên hệ": "Contact", "Email:": "Email:", "tranthaichau270904@gmail.com": "tranthaichau270904@gmail.com", "Điện thoại:": "Phone:", "12 Nguyễn Văn Bảo, Phường Hạnh Thông": "12 Nguyễn Văn Bảo, Hạnh Thông Ward", "TP. Hồ Chí Minh": "Ho Chi Minh City", "Đóng góp ý kiến": "Share your feedback", "Gửi góp ý": "Send feedback", "© 2026 - Bản đồ số lịch sử TP. Hồ Chí Minh. Dự án học tập, phi thương mại. Nội dung thuộc quyền của các tác giả và đơn vị cung cấp tư liệu.": "© 2026 - Ho Chi Minh City Historical Digital Map. Academic, non-commercial project. Content belongs to its authors and the providers of the materials.", "Quét mã QR để kết nối Zalo": "Scan the QR code to connect on Zalo", "Mở Zalo": "Open Zalo", "Đặt vé tham quan các bảo tàng, di tích lịch sử của TP. Hồ Chí Minh và đăng ký tham dự các sự kiện, lễ kỷ niệm.": "Book visits to museums and historical sites in Ho Chi Minh City and register for events and commemorations.", "Vé của tôi": "My tickets", "Mua vé tham quan": "Buy visit tickets", "Chọn địa điểm, chọn ngày và số lượng vé.": "Choose a place, a date and the number of tickets.", "Giá vé và giờ mở cửa chỉ mang tính tham khảo, có thể thay đổi theo thông báo của từng đơn vị. Đây là bản giao diện: thanh toán bằng mã QR chưa được hệ thống tự động đối soát, mã vé chỉ để tham khảo, vui lòng xác nhận lại với đơn vị quản lý trước khi đến.": "Ticket prices and opening hours are for reference only and may change according to each venue's announcements. This is an interface preview: QR payments are not yet reconciled automatically, ticket codes are for reference only, please confirm with the managing venue before visiting.", "Sự kiện và lễ kỷ niệm": "Events and commemorations", "Các hoạt động kỷ niệm lịch sử. Tham dự miễn phí, đăng ký để nhận mã vé.": "Historical commemorations. Free to attend; register to receive a ticket code.", "Những con người làm nên dấu ấn lịch sử": "The people who shaped history", "Các nhân vật có mối liên hệ rõ ràng với vùng đất và những sự kiện lịch sử của TP. Hồ Chí Minh.": "Figures clearly connected with the land and historical events of Ho Chi Minh City.", "Những trận đánh và chiến dịch gắn liền với Sài Gòn - Gia Định, nay là TP. Hồ Chí Minh: tên trận, diễn biến, hình ảnh, video và thuyết minh âm thanh.": "Battles and campaigns tied to Sài Gòn - Gia Định, today Ho Chi Minh City: battle names, course of events, images, videos and audio guides.", "Địa điểm": "Places", "Tuyến đường lân cận": "Nearby streets", "Dữ liệu nền: © OpenStreetMap contributors. Vị trí các điểm và tuyến đường được lấy từ dữ liệu OpenStreetMap; nội dung giới thiệu mang tính tổng quan.": "Base data: © OpenStreetMap contributors. Locations of points and streets come from OpenStreetMap data; the descriptions are for general overview.", "Đang tải dữ liệu địa điểm…": "Loading place data…", "Bản đồ 3D": "3D map", "Bản đồ đường": "Street map", "Vector": "Vector", "File kèm theo (nếu có, tối đa 5 MB)": "Attached file (optional, max 5 MB)", "Tài khoản DẤU ẤN": "DẤU ẤN Account", "Đặt mật khẩu mới": "Set a new password", "Lưu mật khẩu mới": "Save new password", "Quay lại": "Back", "Quên mật khẩu?": "Forgot password?", "← Quay lại tài khoản đang dùng": "← Back to the current account", "+ Thêm tài khoản": "+ Add account", "Đăng xuất": "Log out", "Xóa tài khoản": "Delete account", "Quản trị: góp ý người dùng": "Admin: user feedback", "Quản trị: người dùng và vé": "Admin: users and tickets"}, "attr": {"Tìm địa danh…": "Search places…", "Nội dung góp ý của bạn": "Your feedback", "Đăng ký / quản lý tài khoản": "Sign up / manage account", "Chuyển sang tiếng Anh": "Switch to English", "Đổi giao diện sáng/tối": "Toggle light/dark theme", "Mở menu": "Open menu", "Cuộn xuống": "Scroll down", "Tìm địa danh": "Search places", "Đóng": "Close", "Bản đồ số lịch sử TP. Hồ Chí Minh": "Ho Chi Minh City Historical Digital Map", "TikTok": "TikTok", "Facebook": "Facebook", "YouTube": "YouTube", "Zalo": "Zalo", "Switch to English": "Switch to English", "Mã QR Zalo": "Zalo QR code", "Xóa nội dung tìm kiếm": "Clear search", "Mã QR của vé": "Ticket QR code", "Tìm bảo tàng, địa danh, sự kiện, lễ kỷ niệm…": "Search museums, places, events, commemorations…", "Tìm nhân vật lịch sử theo tên, quê quán, thời kỳ…": "Search historical figures by name, hometown, period…", "Tìm trận chiến lịch sử theo tên, thời kỳ, địa điểm…": "Search historical battles by name, period, place…", "Chi tiết địa điểm": "Place details", "Bản đồ tương tác khu vực IUH": "Interactive map of the IUH area", "Bật/tắt bản đồ 3D": "Toggle 3D map", "Email": "Email", "Mật khẩu mới (ít nhất 6 ký tự)": "New password (at least 6 characters)", "Mật khẩu (tối thiểu 6 ký tự)": "Password (at least 6 characters)", "Tìm theo tên hoặc email": "Search by name or email", "Mã 6 chữ số trong email": "6-digit code from the email", "Họ và tên": "Full name"}};
+var I18N={"en": {"© 2026 - Bản đồ số lịch sử TP. Hồ Chí Minh. Đây là dự án của đội thi \"Tâm trong - Trí sáng\" tham gia cuộc thi": "© 2026 - Ho Chi Minh City Historical Digital Map. Academic, non-commercial project.", "\"Tầm nhìn xuyên thế kỷ\" lần thứ XIII - năm 2026. Nội dung thuộc quyền của các tác giả và đơn vị cung cấp tư liệu.": "Content belongs to its authors and the providers of the materials.", "BẢN ĐỒ SỐ LỊCH SỬ TP. HỒ CHÍ MINH": "HO CHI MINH CITY HISTORICAL DIGITAL MAP", "Trang chủ": "Home", "Bản đồ khám phá": "Explore map", "Địa danh lịch sử": "Historical places", "Nhân vật lịch sử": "Historical figures", "Trận chiến lịch sử": "Historical battles", "Sự kiện và Vé": "Events & Tickets", "Đăng ký": "Sign up", "Đăng nhập": "Log in", "Khám phá những dấu ấn lịch sử - Kết nối quá khứ với hiện tại": "Discover historical landmarks - Connecting the past with the present", "Khám phá ngay": "Explore now", "Giới thiệu dự án": "About the project", "Tổng quan": "Overview", "Nền tảng số hóa thông tin lịch sử, văn hóa và các địa danh tiêu biểu của TP. Hồ Chí Minh, đưa tư liệu rải rác về một nơi dễ tra cứu.": "A digital platform bringing historical and cultural information and notable places of Ho Chi Minh City together in one easy-to-search place.", "Mục tiêu": "Goals", "Số hóa, hệ thống hóa và kết nối dữ liệu lịch sử với bản đồ địa lý, giúp người dùng dễ dàng tiếp cận thông tin ở bất cứ đâu.": "Digitize, systematize and connect historical data with geographic maps, so users can access information anywhere.", "Ý nghĩa": "Significance", "Góp phần bảo tồn giá trị lịch sử, lan tỏa kiến thức văn hóa và nâng cao nhận thức của cộng đồng, đặc biệt là thế hệ trẻ.": "Contributing to the preservation of historical values, spreading cultural knowledge and raising community awareness, especially among young people.", "Khám phá địa danh lịch sử": "Explore historical places", "Các địa danh thuộc TP. Hồ Chí Minh hiện nay, gồm khu vực TP. Hồ Chí Minh và các khu vực Bình Dương, Bà Rịa - Vũng Tàu trước sáp nhập.": "Current Ho Chi Minh City places, including areas of the former Bình Dương and Bà Rịa - Vũng Tàu provinces before merger.", "Tất cả": "All", "TP. Hồ Chí Minh (cũ)": "Ho Chi Minh City (former)", "Bình Dương (cũ)": "Bình Dương (former)", "Bà Rịa - Vũng Tàu (cũ)": "Bà Rịa - Vũng Tàu (former)", "Không tìm thấy địa danh phù hợp.": "No matching places found.", "Khám phá lịch sử qua bản đồ số": "Explore history on the digital map", "Không chỉ đọc về lịch sử, bạn có thể trực tiếp khám phá những dấu ấn lịch sử trên bản đồ TP. Hồ Chí Minh. Mỗi địa điểm, tuyến đường và khu vực đều lưu giữ những câu chuyện riêng.": "Don't just read about history - explore its landmarks directly on the Ho Chi Minh City map. Every place, street and area holds its own stories.", "Mở bản đồ khám phá": "Open the explore map", "Bản đồ nền © OpenStreetMap contributors. Bấm vào một điểm để mở trên bản đồ khám phá; vị trí ghim của một số điểm là gần đúng, xem chi tiết trên bản đồ tương tác.": "Base map © OpenStreetMap contributors. Click a point to open it on the explore map; the pins of some points are approximate, see details on the interactive map.", "Lịch sử không chỉ nằm trong quá khứ": "History is not only in the past", "Mỗi con đường, mỗi địa danh và mỗi con người đều góp phần tạo nên bản sắc của một vùng đất. Hãy cùng khám phá, lưu giữ và lan tỏa những giá trị lịch sử của TP. Hồ Chí Minh đến các thế hệ hôm nay và mai sau.": "Every street, place and person contributes to the identity of a land. Let's explore, preserve and spread the historical values of Ho Chi Minh City to today's and future generations.", "Bắt đầu hành trình khám phá": "Start your journey of discovery", "Bản đồ số lịch sử TP. Hồ Chí Minh": "Ho Chi Minh City Historical Digital Map", "Bản đồ số lịch sử TP. Hồ Chí Minh là nền tảng số hóa, lưu trữ và giúp mọi người khám phá các giá trị lịch sử, văn hóa của TP. Hồ Chí Minh qua nội dung số và bản đồ tương tác.": "The Ho Chi Minh City Historical Digital Map is a platform that digitizes, archives and helps people explore the historical and cultural values of Ho Chi Minh City through digital content and an interactive map.", "Kết nối với chúng tôi": "Connect with us", "Zalo": "Zalo", "Điều hướng": "Navigation", "Liên hệ": "Contact", "Email:": "Email:", "tranthaichau270904@gmail.com": "tranthaichau270904@gmail.com", "Điện thoại:": "Phone:", "12 Nguyễn Văn Bảo, Phường Hạnh Thông": "12 Nguyễn Văn Bảo, Hạnh Thông Ward", "TP. Hồ Chí Minh": "Ho Chi Minh City", "Đóng góp ý kiến": "Share your feedback", "Gửi góp ý": "Send feedback", "© 2026 - Bản đồ số lịch sử TP. Hồ Chí Minh. Dự án học tập, phi thương mại. Nội dung thuộc quyền của các tác giả và đơn vị cung cấp tư liệu.": "© 2026 - Ho Chi Minh City Historical Digital Map. Academic, non-commercial project. Content belongs to its authors and the providers of the materials.", "Quét mã QR để kết nối Zalo": "Scan the QR code to connect on Zalo", "Mở Zalo": "Open Zalo", "Đặt vé tham quan các bảo tàng, di tích lịch sử của TP. Hồ Chí Minh và đăng ký tham dự các sự kiện, lễ kỷ niệm.": "Book visits to museums and historical sites in Ho Chi Minh City and register for events and commemorations.", "Vé của tôi": "My tickets", "Mua vé tham quan": "Buy visit tickets", "Chọn địa điểm, chọn ngày và số lượng vé.": "Choose a place, a date and the number of tickets.", "Giá vé và giờ mở cửa chỉ mang tính tham khảo, có thể thay đổi theo thông báo của từng đơn vị. Đây là bản giao diện: thanh toán bằng mã QR chưa được hệ thống tự động đối soát, mã vé chỉ để tham khảo, vui lòng xác nhận lại với đơn vị quản lý trước khi đến.": "Ticket prices and opening hours are for reference only and may change according to each venue's announcements. This is an interface preview: QR payments are not yet reconciled automatically, ticket codes are for reference only, please confirm with the managing venue before visiting.", "Sự kiện và lễ kỷ niệm": "Events and commemorations", "Các hoạt động kỷ niệm lịch sử. Tham dự miễn phí, đăng ký để nhận mã vé.": "Historical commemorations. Free to attend; register to receive a ticket code.", "Những con người làm nên dấu ấn lịch sử": "The people who shaped history", "Các nhân vật có mối liên hệ rõ ràng với vùng đất và những sự kiện lịch sử của TP. Hồ Chí Minh.": "Figures clearly connected with the land and historical events of Ho Chi Minh City.", "Những trận đánh và chiến dịch gắn liền với Sài Gòn - Gia Định, nay là TP. Hồ Chí Minh: tên trận, diễn biến, hình ảnh, video và thuyết minh âm thanh.": "Battles and campaigns tied to Sài Gòn - Gia Định, today Ho Chi Minh City: battle names, course of events, images, videos and audio guides.", "Địa điểm": "Places", "Tuyến đường lân cận": "Nearby streets", "Dữ liệu nền: © OpenStreetMap contributors. Vị trí các điểm và tuyến đường được lấy từ dữ liệu OpenStreetMap; nội dung giới thiệu mang tính tổng quan.": "Base data: © OpenStreetMap contributors. Locations of points and streets come from OpenStreetMap data; the descriptions are for general overview.", "Đang tải dữ liệu địa điểm…": "Loading place data…", "Bản đồ 3D": "3D map", "Bản đồ đường": "Street map", "Vector": "Vector", "File kèm theo (nếu có, tối đa 5 MB)": "Attached file (optional, max 5 MB)", "Tài khoản DẤU ẤN": "DẤU ẤN Account", "Đặt mật khẩu mới": "Set a new password", "Lưu mật khẩu mới": "Save new password", "Quay lại": "Back", "Quên mật khẩu?": "Forgot password?", "← Quay lại tài khoản đang dùng": "← Back to the current account", "+ Thêm tài khoản": "+ Add account", "Đăng xuất": "Log out", "Xóa tài khoản": "Delete account", "Quản trị: góp ý người dùng": "Admin: user feedback", "Quản trị: người dùng và vé": "Admin: users and tickets", "Quản trị tài khoản": "Account administration", "Quản trị": "Admin"}, "attr": {"Tìm địa danh…": "Search places…", "Nội dung góp ý của bạn": "Your feedback", "Đăng ký / quản lý tài khoản": "Sign up / manage account", "Chuyển sang tiếng Anh": "Switch to English", "Đổi giao diện sáng/tối": "Toggle light/dark theme", "Mở menu": "Open menu", "Cuộn xuống": "Scroll down", "Tìm địa danh": "Search places", "Đóng": "Close", "Bản đồ số lịch sử TP. Hồ Chí Minh": "Ho Chi Minh City Historical Digital Map", "TikTok": "TikTok", "Facebook": "Facebook", "YouTube": "YouTube", "Zalo": "Zalo", "Switch to English": "Switch to English", "Mã QR Zalo": "Zalo QR code", "Xóa nội dung tìm kiếm": "Clear search", "Mã QR của vé": "Ticket QR code", "Tìm bảo tàng, địa danh, sự kiện, lễ kỷ niệm…": "Search museums, places, events, commemorations…", "Tìm nhân vật lịch sử theo tên, quê quán, thời kỳ…": "Search historical figures by name, hometown, period…", "Tìm trận chiến lịch sử theo tên, thời kỳ, địa điểm…": "Search historical battles by name, period, place…", "Chi tiết địa điểm": "Place details", "Bản đồ tương tác khu vực IUH": "Interactive map of the IUH area", "Bật/tắt bản đồ 3D": "Toggle 3D map", "Email": "Email", "Mật khẩu mới (ít nhất 6 ký tự)": "New password (at least 6 characters)", "Mật khẩu (tối thiểu 6 ký tự)": "Password (at least 6 characters)", "Tìm theo tên hoặc email": "Search by name or email", "Mã 6 chữ số trong email": "6-digit code from the email", "Họ và tên": "Full name"}};
 function i18nLang(){try{return localStorage.getItem('dauan_lang')==='en'?'en':'vi'}catch(e){return'vi'}}
 function i18nNorm(t){return String(t).replace(/\s+/g,' ').trim()}
 function i18nApply(lang){
@@ -3497,7 +3548,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
       var z=zoneOf(p), base=(z?z+'~':'')+p.tagName.toLowerCase()+'~'+hash(norm(tn.nodeValue));
       seen[base]=(seen[base]||0)+1;
       if(done.has(tn)) return;
-      todo.push({n:tn,key:'ed:'+PAGE+'~'+base+'~'+seen[base]});
+      todo.push({n:tn,key:'ed:'+(p.closest('#dauAnWelcomeGate')?'gate':PAGE)+'~'+base+'~'+seen[base]});
     });
     todo.forEach(function(t){ done.add(t.n); t.n._ak=t.key });
     todo.forEach(function(t){
@@ -3845,6 +3896,10 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     });
     roots.forEach(processRoot);
     if(roots.length) placePanel();
+    if(ui&&roots.some(function(n){return n.id==='dauAnWelcomeGate'||(n.matches&&n.matches('.tnu-back,.tnu-pop'))})){
+      if(ui.bar.parentNode===document.body) document.body.appendChild(ui.bar);
+      if(ui.pn.parentNode===document.body) document.body.appendChild(ui.pn);
+    }
   });
   function killOld(){
     [].forEach.call(document.querySelectorAll('button'),function(b){ if(/Sửa chữ trang/.test(b.textContent)) b.remove() });
@@ -3861,7 +3916,9 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     killOld();
     try{
       if(sbc){ var r=await sbc.from('content').select('key,data').like('key','ed:'+PAGE+'~%');
-        if(!r.error&&r.data) r.data.forEach(function(row){ ov[row.key]=row.data; cur[row.key]=JSON.parse(JSON.stringify(row.data)) }) }
+        if(!r.error&&r.data) r.data.forEach(function(row){ ov[row.key]=row.data; cur[row.key]=JSON.parse(JSON.stringify(row.data)) });
+        var rg=await sbc.from('content').select('key,data').like('key','ed:gate~%');
+        if(!rg.error&&rg.data) rg.data.forEach(function(row){ ov[row.key]=row.data; cur[row.key]=JSON.parse(JSON.stringify(row.data)) }) }
     }catch(e){}
     processRoot(document.body);
     Object.keys(ov).forEach(function(k){
@@ -4102,6 +4159,15 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
   }
   document.addEventListener('focusin',function(e){if(S.read&&e.target.closest&&e.target.closest(TGT))readTarget(e.target.closest(TGT))},true);
   document.addEventListener('click',function(e){if(!S.read||!e.target.closest)return;var c=contentOf(e.target);if(c)readTarget(c)},true);
+  /* Rê chuột (đứng yên ~0,6 giây) hoặc chạm giữ ~0,6 giây: đọc vùng, thông tin, dữ liệu dưới ngón tay/con trỏ */
+  function regionOf(c){if(!c||c.matches(TGT))return c;var p=c;while(p.parentElement&&p.parentElement!==document.body&&!p.parentElement.matches('nav,header,main,footer,body')){var q=p.parentElement,tx=(q.innerText||'').trim();if(tx.length>600||q.getBoundingClientRect().height>window.innerHeight*0.9)break;p=q}return p}
+  var hovT=null,hovEl=null;
+  document.addEventListener('mouseover',function(e){if(!S.read||!e.target.closest)return;var c=contentOf(e.target);if(!c||c===hovEl)return;hovEl=c;clearTimeout(hovT);hovT=setTimeout(function(){lastRead='';readTarget(regionOf(c))},600)},true);
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget||(hovEl&&!hovEl.contains(e.relatedTarget))){clearTimeout(hovT);hovEl=null}},true);
+  var lpT=null;
+  document.addEventListener('touchstart',function(e){if(!S.read||!e.target.closest)return;var c=contentOf(e.target);if(!c)return;clearTimeout(lpT);lpT=setTimeout(function(){lastRead='';readTarget(regionOf(c));lpT=null},600)},{passive:true,capture:true});
+  document.addEventListener('touchmove',function(){clearTimeout(lpT);lpT=null},{passive:true,capture:true});
+  document.addEventListener('touchend',function(){clearTimeout(lpT);lpT=null},{capture:true});
   document.addEventListener('click',function(e){if(S.read&&e.target.closest&&e.target.closest(TGT)&&!e.target.closest('#dauanAcc'))readTarget(e.target.closest(TGT))},true);
 
   /* ----- Nhấn đúp để nghe thông tin vùng ----- */
@@ -4393,10 +4459,11 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
       if(doAbort){try{rec.abort()}catch(e){}}
       if(!t)return;
       try{t=window.dauanVoiceData.fix(t)}catch(e){}
+      if(window.dauanIntent&&window.dauanIntent.resolve(t))return;
       if(window.dauanGrid&&window.dauanGrid.handle(t))return;
       if(window.dauanTN&&window.dauanTN.handle(t))return;
       if(window.dauanAcc&&window.dauanAcc._audWrappedRun&&window.dauanAcc.run(t)===true)return;
-      if(window.dauanIntent&&window.dauanIntent.handle(t))return;
+      if(window.dauanIntent){window.dauanIntent.handle(t,dispatchVoice);return}
       dispatchVoice(t);
     }
     rec.onresult=function(ev){if(vBusy)return;rec._lastRes=ev.results;clearTimeout(rec._vt);rec._vt=setTimeout(function(){vFlush(true)},1100)};
@@ -4660,7 +4727,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     }
     closeGate();
     updateBadge();
-    if(!opts.silent){
+    if(!opts.silent&&cur==='3'){
       feedback(info.msg,{vib:cur==='4'?'alert':'success',forceCaption:cur==='2'||cur==='4'});
     }
   }
@@ -4673,24 +4740,38 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     +'4. Người khiếm thính, 5. Người khiếm thanh, hoặc 6. Khuyết tật vận động. '
     +'Bạn có thể nói trực tiếp, bấm nút trên màn hình, hoặc nhấn phím số từ 1 đến 6.';
 
+  var gateRec=null;
+  function stopGateRec(){
+    var r=gateRec;gateRec=null;
+    if(!r)return;
+    try{r.onresult=null;r.onerror=null;r.onend=null}catch(e){}
+    try{r.abort()}catch(e){try{r.stop()}catch(e2){}}
+  }
+  /* Đóng ô chọn đối tượng: dừng ngay giọng đọc lời chào và micro đang nghe */
   function closeGate(){
     var g=$('dauAnWelcomeGate');
+    stopGateRec();
+    try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
     if(g&&g.parentNode)g.parentNode.removeChild(g);
   }
 
   function listenOnceForProfile(statusEl){
+    if(!$('dauAnWelcomeGate'))return;
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){
       if(statusEl)statusEl.textContent='Trình duyệt chưa hỗ trợ nghe giọng nói tự động. Vui lòng chọn số 1–6 hoặc bấm nút.';
       return;
     }
     try{
+      stopGateRec();
       var rec=new SR();
+      gateRec=rec;
       rec.lang='vi-VN';
       rec.interimResults=false;
       rec.maxAlternatives=3;
       if(statusEl)statusEl.textContent='Đang lắng nghe... Hãy nói đối tượng của bạn (ví dụ: "tôi là người cao tuổi", "khiếm thị", "khiếm thính", "không nói được", "khuyết tật vận động").';
       rec.onresult=function(ev){
+        if(!$('dauAnWelcomeGate')||DOC.body.classList.contains('ed-on'))return;
         var res=ev.results[ev.results.length-1];
         var txt=res&&res[0]?res[0].transcript:'';
         var matched=detectAudienceFromSpeech(txt);
@@ -4702,6 +4783,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
         }
       };
       rec.onerror=function(){
+        if(!$('dauAnWelcomeGate'))return;
         if(statusEl)statusEl.textContent='Chưa thu được giọng nói. Bạn có thể bấm nút "Nói để chọn" hoặc chọn trực tiếp 1–6.';
       };
       rec.start();
@@ -4716,49 +4798,53 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     overlay.setAttribute('role','dialog');
     overlay.setAttribute('aria-modal','true');
     overlay.setAttribute('aria-labelledby','dauAnGateTitle');
-    overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(2,6,23,.88);'
-      +'display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;font-family:inherit';
+    overlay.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(2,6,23,.88);display:flex;font-family:inherit';
+    function gateOpen(){return overlay.parentNode===DOC.body}
 
     var card=DOC.createElement('div');
-    card.style.cssText='width:min(94vw,860px);max-height:92vh;overflow:auto;background:#0f172a;color:#f8fafc;'
-      +'border:2px solid #38bdf8;border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)';
+    card.className='dg-card';
 
+    /* Hàng đầu: tiêu đề + dấu X (luôn dính ở mép trên của phần hiển thị) */
+    var head=DOC.createElement('div');
+    head.className='dg-head';
     var h2=DOC.createElement('h2');
     h2.id='dauAnGateTitle';
     h2.textContent='Chào mừng đến với Dấu Ấn - Bạn đang sử dụng ở nhóm đối tượng nào?';
-    h2.style.cssText='margin:0 0 8px;font-size:24px;line-height:1.3;color:#facc15';
+    var xBtn=DOC.createElement('button');
+    xBtn.type='button';
+    xBtn.className='dg-gx';
+    xBtn.setAttribute('aria-label','Đóng');
+    xBtn.title='Đóng';
+    xBtn.textContent='\u2715';
+    xBtn.addEventListener('pointerdown',function(e){e.stopPropagation()});
+    xBtn.addEventListener('click',function(){closeGate()});
+    head.appendChild(h2);
+    head.appendChild(xBtn);
 
     var sub=DOC.createElement('p');
+    sub.className='dg-sub';
     sub.textContent='Hệ thống hỏi thăm để tự động tối ưu cỡ chữ, độ tương phản, giọng đọc, phụ đề và cách điều khiển phù hợp với bạn.';
-    sub.style.cssText='margin:0 0 14px;font-size:16px;line-height:1.5;color:#cbd5e1';
 
     var statusBar=DOC.createElement('div');
     statusBar.id='dauAnGateStatus';
+    statusBar.className='dg-status';
     statusBar.setAttribute('role','status');
     statusBar.setAttribute('aria-live','polite');
-    statusBar.style.cssText='padding:10px 14px;border-radius:10px;background:#1e293b;border-left:4px solid #38bdf8;'
-      +'font-size:15px;color:#e2e8f0;margin-bottom:16px';
     statusBar.textContent='Đang chuẩn bị lời chào... Bạn có thể nói trực tiếp, nhấn phím 1–6 hoặc bấm chọn thẻ bên dưới.';
 
     var grid=DOC.createElement('div');
-    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:18px';
+    grid.className='dg-grid';
 
-    var order=['1','2','3','4','5','6'];
-    order.forEach(function(k){
+    ['1','2','3','4','5','6'].forEach(function(k){
       var item=P[k];
       var btn=DOC.createElement('button');
       btn.type='button';
+      btn.className='dg-opt';
       btn.setAttribute('data-aud-choice',k);
       btn.setAttribute('aria-label',k+'. '+item.name+'. '+item.desc);
-      btn.style.cssText='display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;'
-        +'border-radius:14px;border:2px solid #334155;background:#1e293b;color:#fff;cursor:pointer;text-align:left';
-      btn.innerHTML='<span style="font-size:18px;font-weight:700;color:#fde047">'
-        +'<i class="fa-solid '+item.icon+'" aria-hidden="true"></i> '+k+'. '+item.name+'</span>'
-        +'<span style="font-size:14px;line-height:1.4;color:#cbd5e1">'+item.desc+'</span>';
-      btn.addEventListener('mouseenter',function(){btn.style.borderColor='#facc15'});
-      btn.addEventListener('mouseleave',function(){btn.style.borderColor='#334155'});
+      btn.innerHTML='<span class="dg-name"><i class="fa-solid '+item.icon+'" aria-hidden="true"></i> '+k+'. '+item.name+'</span>'
+        +'<span class="dg-desc">'+item.desc+'</span>';
       btn.addEventListener('focus',function(){
-        btn.style.borderColor='#facc15';
         if(cur==='3'||S.read)speakTTS(k+'. '+item.name+'. '+item.desc);
       });
       btn.addEventListener('click',function(){
@@ -4768,25 +4854,23 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     });
 
     var actions=DOC.createElement('div');
-    actions.style.cssText='display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center';
-
-    var leftGroup=DOC.createElement('div');
-    leftGroup.style.cssText='display:flex;flex-wrap:wrap;gap:10px';
+    actions.className='dg-actions';
 
     var voiceBtn=DOC.createElement('button');
     voiceBtn.type='button';
+    voiceBtn.className='dg-btn dg-voice';
     voiceBtn.innerHTML='<i class="fa-solid fa-microphone" aria-hidden="true"></i> Nói để chọn đối tượng';
-    voiceBtn.style.cssText='padding:12px 18px;border-radius:12px;border:2px solid #22c55e;background:#14532d;color:#fff;font-size:15px;font-weight:600;cursor:pointer';
     voiceBtn.addEventListener('click',function(){
       listenOnceForProfile(statusBar);
     });
 
     var speakBtn=DOC.createElement('button');
     speakBtn.type='button';
+    speakBtn.className='dg-btn dg-again';
     speakBtn.innerHTML='<i class="fa-solid fa-volume-high" aria-hidden="true"></i> Nghe lại câu hỏi';
-    speakBtn.style.cssText='padding:12px 18px;border-radius:12px;border:2px solid #38bdf8;background:#0c4a6e;color:#fff;font-size:15px;font-weight:600;cursor:pointer';
     speakBtn.addEventListener('click',function(){
       speakTTS(welcomePrompt,function(ok){
+        if(!gateOpen())return;
         if(!ok)showCaption(welcomePrompt);
         listenOnceForProfile(statusBar);
       });
@@ -4794,18 +4878,17 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
 
     var skipBtn=DOC.createElement('button');
     skipBtn.type='button';
+    skipBtn.className='dg-btn dg-skip';
     skipBtn.textContent='Vào trang mặc định (Phím 0)';
-    skipBtn.style.cssText='padding:12px 18px;border-radius:12px;border:2px solid #64748b;background:#1e293b;color:#e2e8f0;font-size:15px;cursor:pointer';
     skipBtn.addEventListener('click',function(){
       applyProfile('1');
     });
 
-    leftGroup.appendChild(voiceBtn);
-    leftGroup.appendChild(speakBtn);
-    actions.appendChild(leftGroup);
+    actions.appendChild(voiceBtn);
+    actions.appendChild(speakBtn);
     actions.appendChild(skipBtn);
 
-    card.appendChild(h2);
+    card.appendChild(head);
     card.appendChild(sub);
     card.appendChild(statusBar);
     card.appendChild(grid);
@@ -4814,9 +4897,11 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     DOC.body.appendChild(overlay);
 
     setTimeout(function(){
+      if(!gateOpen())return;
       var firstCard=grid.querySelector('[data-aud-choice]');
       if(firstCard)firstCard.focus();
       speakTTS(welcomePrompt,function(ok){
+        if(!gateOpen())return;
         if(!ok){
           statusBar.textContent='Trình duyệt đang chờ tương tác đầu tiên để phát âm thanh. Hãy bấm "Nghe lại câu hỏi", nói trực tiếp hoặc chọn 1–6.';
         }
@@ -4870,12 +4955,7 @@ body.ed-on .ed-hl{outline:1px dashed #b8832b;outline-offset:2px}
     }
 
     DOC.addEventListener('keydown',function(e){
-      if(e.key==='Tab'){
-        if(!cur||!lsGet(PKEY)){
-          applyProfile('kb',{skipPersist:true,silent:true});
-        }
-      }
-      if($('dauAnWelcomeGate')){
+      if($('dauAnWelcomeGate')&&!DOC.body.classList.contains('ed-on')){
         if(['1','2','3','4','5','6'].indexOf(e.key)>=0){
           e.preventDefault();
           applyProfile(e.key);
@@ -5192,7 +5272,7 @@ window.dauanAI=(function(){
   var st=d.createElement('style');st.textContent=':focus-visible{outline:3px solid #facc15!important;outline-offset:2px}';d.head.appendChild(st);
   d.body.appendChild(live);d.body.appendChild(mic);paint();setInterval(paint,1500);
   window.dauanTN={handle:handle,say:say};
-  setTimeout(function(){var A=window.dauanAcc;if(A&&(A.S.voice||A.S.read))say(summary())},1200);
+  setTimeout(function(){var A=window.dauanAcc;var blind=false;try{blind=localStorage.getItem('dauan_audience')==='3'}catch(e){}if(A&&blind&&(A.S.voice||A.S.read))say(summary())},1200);
 })();
 </script>
 <script id="dauan-media">
@@ -6446,7 +6526,7 @@ window.dauanAI=(function(){
   var TARGETS=[
     {k:'access',get:function(){return document.getElementById('dauanAccBtn')}},
     {k:'audience',get:function(){return document.getElementById('dauAnAudBadge')}},
-    {k:'voice',get:function(){var i=document.querySelector('.fa-microphone');return i&&i.closest('button')}},
+    {k:'voice',get:function(){var i=document.querySelector('.fa-microphone:not(#dauAnWelcomeGate *)');return i&&i.closest('button')}},
     {k:'badge',get:function(){return document.getElementById('dauanBadgeBtn')}},
     {k:'tnmic',get:function(){return document.getElementById('dauanTnMic')}},
     {k:'quick',get:function(){return document.getElementById('dauanQuickAdd')}},
@@ -6560,7 +6640,7 @@ window.dauanAI=(function(){
           var toLeft=cx<innerWidth/2;
           try{localStorage.setItem('dauan_quad_side',toLeft?'left':'right');localStorage.setItem('dauan_quad_bd',String(Math.max(8,Math.min(innerHeight-mb,innerHeight-160))))}catch(er){}
           items.forEach(function(it){it.el.dataset.mvMoved='1';setTimeout(function(){it.el.dataset.mvMoved=''},0)});
-          arrangeQuad(toLeft?'left':'right');
+          
         }
         document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
       });
@@ -6580,7 +6660,7 @@ window.dauanAI=(function(){
   var rzT=null;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(autoArr,250)});
   function titleScale(){var b=document.querySelector('header.nav .brand')||document.querySelector('.brand');var fs=b?parseFloat(getComputedStyle(b).fontSize):16;var v=Math.max(0.6,Math.min(1.6,(fs||16)/16));return (isMob()?v:v*0.7).toFixed(2)}
   function autoArr(){var zs=titleScale();quadEls().forEach(function(x){x.style.zoom=zs});var sd=null;try{sd=localStorage.getItem('dauan_quad_side')}catch(e){}arrangeQuad(sd||(isMob()?'right':'left'))}
-  setTimeout(autoArr,900);setTimeout(autoArr,2200);setTimeout(autoArr,4500);
+  
   /* ----- Điện thoại (màn hình <= 600px): thu nhỏ 4 icon, ẩn trong trợ năng; nhấn 3 lần vào trợ năng để hiện/ẩn ----- */
   var MOB_MAX=600,mobTaps=0,mobT=null;
   function isMob(){return window.innerWidth<=MOB_MAX||(window.innerWidth<=900&&!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))}
@@ -6694,6 +6774,7 @@ window.dauanVoiceData=(function(){
     function floating(el){for(var e=el;e&&e!==document.body&&e.nodeType===1;e=e.parentElement){var t=e.getBoundingClientRect().top;if(t>120&&(getComputedStyle(e).position==='fixed'||/dauan|dgOverlay|dgHelp/.test(e.id||'')))return true}return false}
     function emit(el){
       if(!el||el.nodeType!==1||excluded(el)||!vis(el))return;
+      if(floating(el))return;
       if(isInter(el)){out.push(el);return}
       var h=el.getBoundingClientRect().height,ks=kids(el);
       var descend=allInter(el)||tl(el)>800||(inter(el)&&!(med(el)&&h>=150));
@@ -6726,7 +6807,7 @@ window.dauanVoiceData=(function(){
       OV.appendChild(b);
     });
     var cur=cells.filter(function(c){return c.el===G.cur})[0];
-    if(cur){var r=cur.el.getBoundingClientRect();HL.style.display='block';HL.style.left=(r.left-4)+'px';HL.style.top=(r.top-4)+'px';HL.style.width=(r.width+8)+'px';HL.style.height=(r.height+8)+'px'}
+    if(cur){var r=cur.el.getBoundingClientRect();HL.style.display='none';HL.style.left=(r.left-4)+'px';HL.style.top=(r.top-4)+'px';HL.style.width=(r.width+8)+'px';HL.style.height=(r.height+8)+'px'}
     else HL.style.display='none';
   }
   function refresh(){
@@ -6761,18 +6842,19 @@ window.dauanVoiceData=(function(){
     if(!c)return say('Không có ô số '+n);
     enter(c.el,n);
   }
+  function infoText(el){var t='';if(el.matches&&el.matches('img')){t=(el.alt||'')+'. '+((el.closest('figure')||{}).textContent||'')}else t=el.innerText||el.textContent||'';t=t.replace(/\s+/g,' ').trim();return t.length>400?t.slice(0,400)+'...':t}
   function enter(el,n){
     var sub=cellsIn(el);
     var inter=el.matches&&el.matches(INTER)?el:null;
     if(inter||sub.length===0){
       var t=interactiveOf(el);
       if(t){try{t.focus&&t.focus();t.click()}catch(e){}setTimeout(refresh,400);say('Đã thực hiện'+(n?' ô số '+n:''));return}
-      if(sub.length===0){G.cur=el;refresh();say('Ô'+(n?' số '+n:''));return}
+      if(sub.length===0){G.cur=el;refresh();say(infoText(el)||('Ô'+(n?' số '+n:'')));return}
     }
     G.stack.push({scope:G.scope,cur:G.cur});
     G.scope=el;G.cur=sub[0]?sub[0].el:null;
     scrollInto(el);setTimeout(refresh,400);refresh();
-    say('Vào ô'+(n?' số '+n:'')+', có '+sub.length+' phần tử');
+    say('Vào ô'+(n?' số '+n:'')+': '+infoText(el).slice(0,80)+', có '+sub.length+' phần tử');
   }
   function activate(){
     var c=collect().filter(function(x){return x.el===G.cur})[0];
@@ -6784,12 +6866,18 @@ window.dauanVoiceData=(function(){
     if(!G.stack.length){G.scope=null;G.cur=null;refresh();return say('Đã ra trang chính')}
     var p=G.stack.pop();G.scope=p.scope;G.cur=p.cur;refresh();say('Quay lại');
   }
+  function fullText(el){var parts=[];el.querySelectorAll('img').forEach(function(im){if(im.alt)parts.push(im.alt)});var t=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();if(t)parts.unshift(t);var s=parts.join('. ');return s.length>1500?s.slice(0,1500)+'...':s}
   function norm(t){return String(t).toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim()}
   function handle(t){
     var s=norm(t);
     if(/^(bật|mở) chia ô$|^chia ô$/.test(s)){G.on=true;refresh();say('Đã bật chia ô');return true}
     if(/^tắt chia ô$/.test(s)){G.on=false;G.stack=[];G.scope=null;refresh();say('Đã tắt chia ô');return true}
     if(!active())return false;
+    var mR=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').match(/^(doc|doc lai|doc thong tin|nghe|nghe thong tin)( o| so)?\s*(.*)$/);
+    if(mR){var arg=mR[3].trim(),tgt=null;
+      if(!arg){tgt=G.cur}else{var nv=window.dauanVoiceData?window.dauanVoiceData.parseNum(arg):null;if(nv!==null&&nv>0){var c=collect().filter(function(x){return x.n===nv})[0];tgt=c?c.el:null;if(!c){say('Không có ô số '+nv);return true}}}
+      if(tgt){say(fullText(tgt)||'Ô này không có nội dung');return true}
+    }
     if(/^(hiện|hiển thị) (các )?số$/.test(s)){G.nums=true;refresh();say('Hiện số');return true}
     if(/^ẩn (các )?số$/.test(s)){G.nums=false;refresh();return true}
     if(/^(quay lại|ra ngoài|lùi lại|về trước)$/.test(s)){back();return true}
@@ -6882,7 +6970,7 @@ window.dauanVoiceData=(function(){
     b.type='button';b.className='dg-gx';b.setAttribute('aria-label','Đóng');b.title='Đóng';
     b.textContent='✕';
     b.style.cssText='position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid #38bdf8;background:#0f172a;color:#f8fafc;font-size:16px;line-height:34px;cursor:pointer;z-index:3;padding:0;text-align:center';
-    b.addEventListener('click',function(){g.remove()});
+    b.addEventListener('click',function(){try{window.dauanAudience.closeGate()}catch(e){g.remove()}});
     c.appendChild(b);
   }
   new MutationObserver(ensureX).observe(document.body,{childList:true,subtree:true});
@@ -7218,9 +7306,11 @@ html body #dauanBadgeBtn[style*="display: none"],html body #dauanBadgeBtn[style*
 </style>
 <script id="voice-intent">
 (function(){
+  var spoke=0,_sp=speechSynthesis.speak.bind(speechSynthesis);
+  speechSynthesis.speak=function(u){spoke++;return _sp(u)};
   function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
   var BAD=/xoa|dang xuat|thanh toan|mua ve|dat ve|gui gop|dang nhap|dang ky|mat khau/;
-  function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';speechSynthesis.speak(u)}catch(e){}}
+  function say(t,keep){try{if(!window.speechSynthesis)return;if(!keep)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';_sp(u)}catch(e){}}
   function visible(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!el.closest('#dauanAcc,#dgOverlay,#dgHelp,#dauAnWelcomeGate')}
   function labelOf(el){return el.getAttribute('aria-label')||el.getAttribute('title')||el.textContent||el.value||el.getAttribute('placeholder')||''}
   function score(q,label){
@@ -7228,19 +7318,20 @@ html body #dauanBadgeBtn[style*="display: none"],html body #dauanBadgeBtn[style*
     if(!a.length||!b.join('').length)return 0;
     var hit=0;a.forEach(function(w){if(b.indexOf(w)>=0)hit++});
     var extra=b.filter(function(w){return w.length>1&&a.indexOf(w)<0}).length;
-    return hit/a.length - Math.min(0.3,extra*0.05);
+    return hit/a.length-Math.min(0.3,extra*0.05);
   }
   var SEL='a[href],button,[role=button],label,[data-tab],[data-go]';
-  function best(q,sel){
-    var bestEl=null,bs=0;
+  function ranked(q,sel){
+    var seen=[],out=[];
     document.querySelectorAll(sel||SEL).forEach(function(el){
       if(!visible(el))return;
       var lab=labelOf(el);if(!lab||BAD.test(fold(lab)))return;
-      var s=score(q,lab);if(s>bs){bs=s;bestEl=el}
+      var s=score(q,lab);if(s>0&&seen.indexOf(lab)<0){seen.push(lab);out.push({el:el,label:lab.replace(/\s+/g,' ').trim(),s:s})}
     });
-    return bs>=0.6?bestEl:null;
+    return out.sort(function(a,b){return b.s-a.s});
   }
-  function activate(el,msg){try{el.scrollIntoView&&el.scrollIntoView({block:'center'})}catch(e){}el.click();say(msg||('Đã thực hiện: '+fold(labelOf(el)).slice(0,60)));setTimeout(function(){window.dauanGrid&&window.dauanGrid.refresh&&window.dauanGrid.refresh()},500)}
+  function best(q,sel){var r=ranked(q,sel);return r.length&&r[0].s>=0.6?r[0].el:null}
+  function activate(el,msg){try{el.scrollIntoView&&el.scrollIntoView({block:'center'})}catch(e){}el.click();say(msg||('Đã xong: '+fold(labelOf(el)).slice(0,60)),true);setTimeout(function(){window.dauanGrid&&window.dauanGrid.refresh&&window.dauanGrid.refresh()},500)}
   function searchBox(){return [].slice.call(document.querySelectorAll('input[type=search],input[placeholder],input[type=text]')).filter(visible).filter(function(i){return /tim|search/i.test(i.placeholder||'')||i.type==='search'})[0]||null}
   function doSearch(q){
     var box=searchBox();if(!box)return false;
@@ -7248,10 +7339,27 @@ html body #dauanBadgeBtn[style*="display: none"],html body #dauanBadgeBtn[style*
     box.dispatchEvent(new Event('input',{bubbles:true}));box.dispatchEvent(new Event('change',{bubbles:true}));
     box.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));
     if(box.form){try{box.form.requestSubmit()}catch(e){}}
-    say('Đang tìm: '+q);return true;
+    say('Đang tìm: '+q,true);return true;
+  }
+  var pending=null,pendingAt=0;
+  function askChoice(opts,raw){
+    pending=opts;pendingAt=Date.now();
+    var txt=opts.map(function(o,i){return (i+1)+': '+o.label.slice(0,50)}).join('. ');
+    say('Bạn muốn chọn một trong các mục sau? '+txt+'. Hãy nói số, hoặc nói không để hủy.');
+  }
+  function numOf(s){var m=s.match(/(?:so\s*)?(\d+)/);if(m)return parseInt(m[1],10);var w={'mot':1,'hai':2,'ba':3,'bon':4,'tu':4,'nam':5,'lam':5,'sau':6,'bay':7,'tam':8,'chin':9,'muoi':10};var t=s.split(' ').filter(function(x){return w[x]});return t.length?w[t[t.length-1]]:null}
+  function resolve(t){
+    if(!pending)return false;
+    if(Date.now()-pendingAt>20000){pending=null;return false}
+    var s=fold(t);
+    if(/^(khong|huy|thoi|bo qua|khong phai)$/.test(s)){pending=null;say('Đã hủy yêu cầu',true);return true}
+    var n=numOf(s);
+    if(n!==null&&n>=1&&n<=pending.length){var o=pending[n-1];pending=null;say('Đã nhận yêu cầu: '+o.label.slice(0,40)+'. Đang xử lý.',true);activate(o.el);return true}
+    if(/^(dung|co|ok|dong y|chon cai dau)$/.test(s)&&pending.length){var o2=pending[0];pending=null;say('Đã nhận yêu cầu. Đang xử lý.',true);activate(o2.el);return true}
+    return false;
   }
   var CMDS=[
-    {re:/^(dung|dung doc|tat doc|im lang|tat loa)$/,fn:function(){try{speechSynthesis.cancel()}catch(e){}say('Đã dừng')}},
+    {re:/^(dung|dung doc|tat doc|im lang|tat loa)$/,fn:function(){try{speechSynthesis.cancel()}catch(e){}say('Đã dừng',true)}},
     {re:/^(phat|phat hanh trinh|bat dau|phat lai|bat dau hanh trinh)$/,q:'phat hanh trinh'},
     {re:/^(chang sau|tiep theo|sau|tiep|buoc tiep|di tiep)$/,q:'chang sau'},
     {re:/^(chang truoc|truoc|quay lai buoc truoc|lui)$/,q:'chang truoc'},
@@ -7263,36 +7371,258 @@ html body #dauanBadgeBtn[style*="display: none"],html body #dauanBadgeBtn[style*
     {re:/^(tran chien|tran chien lich su)$/,q:'tran chien lich su'},
     {re:/^(su kien|su kien va ve)$/,q:'su kien'},
     {re:/^(tro nang|mo tro nang|bang tro nang)$/,q:'tro nang'},
-    {re:/^(doi doi tuong|chon lai doi tuong|doi tuong)$/,q:'doi tuong'}
+    {re:/^(doi doi tuong|chon lai doi tuong|doi tuong|mo doi tuong)$/,q:'doi tuong'},
+    {re:/^(huy hieu|mo huy hieu|xem huy hieu)$/,q:'huy hieu'},
+    {re:/^(micro|mo micro|bat micro|tat micro|bat mic|tat mic)$/,q:'micro'}
   ];
-  function handle(t){
-    var s=fold(t);if(!s)return false;
+  function handle(t,fallback){
+    var s=fold(t);if(!s)return true;
+    if(resolve(t))return true;
     for(var i=0;i<CMDS.length;i++){
       var c=CMDS[i];
       if(c.re.test(s)){
+        say('Đã nhận yêu cầu. Đang xử lý.');
         if(c.fn){c.fn();return true}
         var el=best(c.q,SEL);
         if(el){activate(el);return true}
-        if(c.q==='chang sau'||c.q==='chang truoc'||c.q==='phat hanh trinh'){return false}
-        return false;
+        say('Chưa tìm thấy mục "'+c.q+'" trên trang.',true);return true;
       }
     }
     var m=s.match(/^(tim|tim kiem|tra cuu|tim cho)\s+(.+)$/);
-    if(m){return doSearch(m[2])}
+    if(m){say('Đã nhận yêu cầu. Đang tìm.');return doSearch(m[2])||(say('Trang này chưa có ô tìm kiếm.',true),true)}
     m=s.match(/^(mo|bam|nhan|chon|vao|xem|doc|toi muon xem|cho toi xem|cho toi)\s+(.+)$/);
     if(m){
-      var el2=best(m[2]);
-      if(el2){activate(el2);return true}
-      var ok=doSearch(m[2]);
-      if(ok)return true;
-      say('Chưa tìm thấy: '+m[2]);return true;
+      var r=ranked(m[2]);
+      if(r.length&&r[0].s>=0.6){
+        var close=r.filter(function(x){return x.s>=0.6&&r[0].s-x.s<=0.15});
+        if(close.length>1){say('Đã nhận yêu cầu. Đang phân vân.');askChoice(close.slice(0,3),t);return true}
+        say('Đã nhận yêu cầu. Đang xử lý.');activate(r[0].el);return true;
+      }
+      if(r.length){askChoice(r.slice(0,3),t);return true}
+      if(searchBox()&&doSearch(m[2]))return true;
+      say('Chưa tìm thấy "'+m[2]+'" trên trang. Bạn thử nói tên khác, hoặc nói tìm kiếm rồi tên cần tìm.',true);return true;
     }
-    return false;
+    if(fallback){
+      var before=spoke;
+      try{fallback(t)}catch(e){}
+      if(spoke>before)return true;
+    }
+    var near=ranked(s).slice(0,3);
+    if(near.length&&near[0].s>=0.4){askChoice(near,t);return true}
+    say('Chưa hiểu yêu cầu. Bạn có thể nói: trang chủ, bản đồ, địa danh, nhân vật, trận chiến, sự kiện, trợ năng, đọc ô một, chọn số một, hoặc tìm kiếm rồi tên cần tìm.',true);
+    return true;
   }
-  window.dauanIntent={handle:handle,best:best};
+  window.dauanIntent={handle:handle,resolve:resolve,best:best};
 })();
 </script>
 
+<script id="acc-layout">
+(function(){
+  var PKEY='dauan_acc_pos_v1',OKEY='dauan_acc_order_v1';
+  var suppress=false;
+  document.addEventListener('click',function(e){if(suppress){e.stopPropagation();e.preventDefault()}},true);
+  function ld(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function panel(){return document.getElementById('dauanAcc')}
+  function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+  function place(p,x,y){p.style.position='fixed';p.style.margin='0';p.style.transform='none';p.style.right='auto';p.style.bottom='auto';
+    p.style.left=cl(x,0,Math.max(0,innerWidth-p.offsetWidth))+'px';p.style.top=cl(y,0,Math.max(0,innerHeight-60))+'px'}
+  function dragPanel(p){
+    var head=(p.firstElementChild&&p.firstElementChild.firstElementChild)||p.firstElementChild;if(!head||head._dr)return;head._dr=true;
+    head.style.cursor='move';head.style.touchAction='none';
+    head.addEventListener('pointerdown',function(e){
+      var r=p.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY,moved=false;
+      place(p,r.left,r.top);
+      function mv(ev){if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>4)moved=true;place(p,ev.clientX-ox,ev.clientY-oy)}
+      function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
+        if(moved){suppress=true;setTimeout(function(){suppress=false},0)}
+        sv(PKEY,{x:parseFloat(p.style.left),y:parseFloat(p.style.top)})}
+      document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+    });
+  }
+  function rows(p){return [].slice.call(p.querySelectorAll('label.ck'))}
+  function keyOf(r){return (r.textContent||'').replace(/\s+/g,' ').trim()}
+  function saveOrder(p){sv(OKEY,rows(p).map(keyOf))}
+  function addGrips(p){
+    rows(p).forEach(function(row){
+      if(row.querySelector('.acc-grip'))return;
+      var g=document.createElement('span');g.className='acc-grip';g.setAttribute('aria-label','Kéo để đổi thứ tự');g.title='Kéo để đổi thứ tự';
+      g.textContent='⋮⋮';g.style.cssText='cursor:grab;touch-action:none;padding:0 6px;color:#7a1616;font-weight:900;user-select:none;flex:none';
+      g.addEventListener('click',function(e){e.preventDefault();e.stopPropagation()},true);
+      g.addEventListener('pointerdown',function(e){
+        e.preventDefault();e.stopPropagation();
+        var par=row.parentElement;row.style.opacity='.6';
+        function mv(ev){
+          var sibs=[].slice.call(par.children).filter(function(c){return c!==row&&c.matches&&c.matches('label.ck')});
+          var before=null;
+          for(var i=0;i<sibs.length;i++){var r=sibs[i].getBoundingClientRect();if(ev.clientY<r.top+r.height/2){before=sibs[i];break}}
+          if(before){if(row.nextSibling!==before)par.insertBefore(row,before)}
+          else if(sibs.length){var last=sibs[sibs.length-1];if(row.previousSibling!==last)par.insertBefore(row,last.nextSibling)}
+        }
+        function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);row.style.opacity='';saveOrder(p)}
+        document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+      });
+      row.insertBefore(g,row.firstChild);
+    });
+  }
+  function applyOrder(p){
+    var saved=ld(OKEY);if(!saved||!saved.length)return;
+    var groups=[];rows(p).forEach(function(r){var par=r.parentElement;var g=groups.filter(function(x){return x.par===par})[0];if(!g){g={par:par,nodes:[]};groups.push(g)}g.nodes.push(r)});
+    groups.forEach(function(g){
+      var idx=function(n){var i=saved.indexOf(keyOf(n));return i<0?999:i};
+      var sorted=g.nodes.slice().sort(function(a,b){return idx(a)-idx(b)});
+      var same=sorted.every(function(n,i){return n===g.nodes[i]});
+      if(same)return;
+      var ref=g.nodes[g.nodes.length-1].nextSibling;
+      sorted.forEach(function(n){g.par.insertBefore(n,ref)});
+    });
+  }
+  function tick(){
+    var p=panel();if(!p)return;
+    dragPanel(p);addGrips(p);applyOrder(p);
+    if(!p._placed){var pos=ld(PKEY);if(pos&&isFinite(pos.x)&&isFinite(pos.y)){place(p,pos.x,pos.y)}p._placed=true}
+  }
+  setInterval(tick,400);
+  window.dauanAccLayout={saveOrder:saveOrder,resetOrder:function(){try{localStorage.removeItem(OKEY);localStorage.removeItem(PKEY)}catch(e){}}};
+})();
+</script>
+
+<script id="layout-any">
+(function(){
+  var suppress=false;
+  document.addEventListener('click',function(e){if(suppress){e.stopPropagation();e.preventDefault()}},true);
+  function ld(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+  /* x,y là toạ độ nhìn thấy trên màn hình (px); quy đổi theo hệ số zoom của trang để không bị nhảy lệch */
+  function place(el,x,y){el.style.position='fixed';el.style.margin='0';el.style.transform='none';el.style.right='auto';el.style.bottom='auto';
+    el.style.left='100px';el.style.top='100px';
+    var r=el.getBoundingClientRect(),fx=(r.left/100)||1,fy=(r.top/100)||1;
+    el.style.left=(cl(x,0,Math.max(0,innerWidth-r.width))/fx)+'px';el.style.top=(cl(y,0,Math.max(0,innerHeight-40))/fy)+'px'}
+  function restore(el,key){if(el._rs)return;el._rs=true;var p=ld(key);if(p&&isFinite(p.x)&&isFinite(p.y))place(el,p.x,p.y)}
+  function dragBox(el,handle,key){
+    if(!handle||handle._dl)return;handle._dl=true;handle.style.cursor='move';handle.style.touchAction='none';
+    handle.addEventListener('pointerdown',function(e){
+      if(e.button>0)return;
+      var r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY,moved=false;
+      place(el,r.left,r.top);
+      function mv(ev){if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>4)moved=true;place(el,ev.clientX-ox,ev.clientY-oy)}
+      function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);
+        if(moved){suppress=true;setTimeout(function(){suppress=false},0);var q=el.getBoundingClientRect();sv(key,{x:q.left,y:q.top})}}
+      document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+    });
+  }
+  function fitGateCard(c){if(c.style.position!=='fixed')return;var r=c.getBoundingClientRect();place(c,Math.max(0,Math.min(r.left,innerWidth-r.width)),Math.max(0,Math.min(r.top,innerHeight-r.height)))}
+  function audReorder(){
+    var btns=[].slice.call(document.querySelectorAll('[data-aud-choice]'));
+    if(!btns.length)return;
+    var grid=btns[0].parentElement;if(!grid||grid._ar)return;grid._ar=true;
+    var KEY='dauan_aud_order_v1';
+    function kids(){return [].slice.call(grid.children).filter(function(c){return c.hasAttribute&&c.hasAttribute('data-aud-choice')})}
+    var saved=ld(KEY);
+    if(saved&&saved.length){var ks=kids();var ref=ks.length?ks[ks.length-1].nextSibling:null;
+      ks.slice().sort(function(a,b){return saved.indexOf(a.getAttribute('data-aud-choice'))-saved.indexOf(b.getAttribute('data-aud-choice'))}).forEach(function(n){grid.insertBefore(n,ref)})}
+    kids().forEach(function(b){
+      b.addEventListener('pointerdown',function(e){
+        if(e.button>0)return;
+        var sx=e.clientX,sy=e.clientY,moved=false;
+        function mv(ev){
+          if(!moved){if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<=8)return;moved=true;b.style.opacity='.6'}
+          var sibs=kids().filter(function(c){return c!==b});
+          var before=null;
+          for(var i=0;i<sibs.length;i++){var r=sibs[i].getBoundingClientRect();if(ev.clientY<r.top||(ev.clientY<=r.bottom&&ev.clientX<r.left+r.width/2)){before=sibs[i];break}}
+          if(before){if(b.nextSibling!==before)grid.insertBefore(b,before)}
+          else if(sibs.length){var last=sibs[sibs.length-1];if(b.previousSibling!==last)grid.insertBefore(b,last.nextSibling)}
+        }
+        function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);b.style.opacity='';
+          if(moved){suppress=true;setTimeout(function(){suppress=false},0);sv(KEY,kids().map(function(c){return c.getAttribute('data-aud-choice')}))}}
+        document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);
+      });
+    });
+  }
+  function tick(){
+    var g=document.getElementById('dauAnWelcomeGate');
+    if(g&&g.firstElementChild&&!g.firstElementChild._dg){var card=g.firstElementChild;card._dg=true;restore(card,'dauan_gate_pos_v1');fitGateCard(card);dragBox(card,card.firstElementChild,'dauan_gate_pos_v1')}
+    document.querySelectorAll('dialog[open]').forEach(function(d,i){var k='dauan_dlg_'+(d.id||i);if(!d._dlg){d._dlg=true;restore(d,k);dragBox(d,d.firstElementChild,k)}});
+    audReorder();
+  }
+  setInterval(tick,400);
+})();
+</script>
+
+
+<script id="no-price">
+(function(){
+  var PRICE=/(\d[\d.,]*\s*(VNĐ|VND|đồng|đ)\b|\/\s*người|Giá vé|Mức vé)/i;
+  function scrub(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+    var nodes=[],n;
+    while((n=w.nextNode())){
+      var p=n.parentNode;
+      if(!p||!n.nodeValue||!PRICE.test(n.nodeValue))continue;
+      if(p.closest&&p.closest('script,style,#dauanAcc,#dgHelp'))continue;
+      nodes.push(n);
+    }
+    nodes.forEach(function(t){
+      var p=t.parentNode,txt=(t.nodeValue||'');
+      if(txt.length<=80){
+        var box=p;
+        while(box.parentNode&&box.parentNode!==document.body&&box.parentNode.textContent.trim()===box.textContent.trim()&&box.parentNode.children.length<=1){box=box.parentNode}
+        if(box.style)box.style.display='none';
+        return;
+      }
+      var cut=txt.replace(/\s*Mức vé:[\s\S]*?(Miễn phí\.?|Miễn phí\b)/i,'').replace(/\s*Mức vé:[\s\S]*$/i,'');
+      t.nodeValue=cut;
+    });
+    document.querySelectorAll('div,span,p,li,b,strong,small,label').forEach(function(el){
+      if(el.dataset&&el.dataset.noPrice)return;
+      if(el.children.length===0&&/^\s*(\d[\d.,]*\s*(VNĐ|VND)\/?\s*người|Giá vé[:]?|Mức vé[:]?)\s*$/i.test(el.textContent)){el.style.display='none'}
+    });
+  }
+  setInterval(scrub,700);
+})();
+</script>
+<script id="swipe-nav">
+/* Vuốt trái/phải để chuyển giữa các mục trên thanh điều hướng.
+   Chỉ hoạt động khi màn hình quá hẹp để hiện thanh điều hướng (nút ☰ đang hiện). */
+(function(){
+  var sx=0,sy=0,st=0,ok=false;
+  function narrow(){var b=document.getElementById('burger');return !!b&&getComputedStyle(b).display!=='none'}
+  function pages(){
+    return Array.prototype.map.call(document.querySelectorAll('#menu a[href]'),function(a){return a.getAttribute('href')});
+  }
+  function curIndex(list){
+    var a=document.querySelector('#menu a.active'),h=a&&a.getAttribute('href');
+    if(h&&list.indexOf(h)>-1)return list.indexOf(h);
+    var f=location.pathname.split('/').pop()||'index.html';
+    return list.indexOf(f);
+  }
+  function blocked(t){
+    if(!t||!t.closest)return true;
+    if(document.querySelector('dialog[open]'))return true;
+    var menu=document.getElementById('menu');if(menu&&menu.classList.contains('open'))return true;
+    if(t.closest('input,textarea,select,audio,video,iframe,canvas,[contenteditable],.maplibregl-map,#map,.dpanel,.leaflet-container'))return true;
+    for(var e=t;e&&e!==document.body;e=e.parentElement){ /* vùng tự cuộn ngang (bảng, băng chuyền…) */
+      var ox=getComputedStyle(e).overflowX;
+      if((ox==='auto'||ox==='scroll')&&e.scrollWidth>e.clientWidth+4)return true;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1||!narrow()||blocked(e.target)){ok=false;return}
+    var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();ok=true;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!ok)return;ok=false;
+    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Date.now()-st>800||Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*2)return;
+    var sel=window.getSelection&&String(window.getSelection());if(sel)return;
+    var list=pages(),i=curIndex(list);if(i<0||list.length<2)return;
+    var n=dx<0?i+1:i-1;if(n<0||n>=list.length)return;
+    location.href=list[n];
+  },{passive:true});
+})();
+</script>
 </body>
 
 
